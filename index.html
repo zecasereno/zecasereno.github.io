@@ -132,6 +132,18 @@ nav .navcta:hover{color:#061022}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
 .tags span{font-size:13px;padding:4px 9px;border-radius:7px;background:#fff;color:#2c3a55;font-weight:600}
 .lk{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;font-size:14px;font-weight:700;color:var(--g3)}
+.lk{background:none;border:0;border-top:1px solid var(--line);font-family:inherit;cursor:pointer;width:100%;text-align:left;min-height:44px}
+.lk:hover{color:#fff}
+.play{position:absolute;right:16px;bottom:16px;z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:#ffffffee;color:#0b1428;font-size:16px;cursor:pointer;box-shadow:0 8px 24px #0006;transition:transform .2s}
+.play:hover{transform:scale(1.08)}
+.aiv .play{top:16px;bottom:auto}
+dialog{border:1px solid var(--line);border-radius:18px;background:#0b1428;color:var(--ink);padding:0;width:min(960px,94vw);max-height:92vh}
+dialog::backdrop{background:#030712cc;backdrop-filter:blur(4px)}
+dialog .dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+dialog .dh b{font:700 16px Manrope,sans-serif}
+dialog .dh small{display:block;color:var(--soft);font-size:13px}
+dialog video{display:block;width:100%;height:auto;background:#000}
+dialog .x{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:18px;cursor:pointer}
 .none{padding:30px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:16px}
 .ai{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px}
 .aic{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--bg2)}
@@ -235,7 +247,7 @@ footer a{color:var(--g2);font-weight:700}
 </div></section>
 
 <section class="sec" id="trabalho" style="padding-top:0"><div class="wrap">
-  <div class="hd"><div><div class="eb">Trabalho realizado</div><h2>Projetos que transformam<br>jogos em <span class="grad">decisões.</span></h2></div><p>Clubes e jogadores não são identificados por confidencialidade. As imagens usam dados ilustrativos; as ferramentas reais são mostradas em reunião.</p></div>
+  <div class="hd"><div><div class="eb">Trabalho realizado</div><h2>Projetos que transformam<br>jogos em <span class="grad">decisões.</span></h2></div><p>Clubes e jogadores não são identificados por confidencialidade. Os vídeos de demonstração usam dados fictícios; as ferramentas reais são mostradas em reunião.</p></div>
   <div class="tool"><div class="row" id="flt" role="group" aria-label="Filtrar projetos" style="gap:8px"></div><input class="srch" id="q" type="search" placeholder="Procurar projetos" aria-label="Procurar projetos"></div>
   <div class="grid" id="grid"></div>
   <p class="none" id="none" hidden>Nenhum projeto corresponde à pesquisa.</p>
@@ -245,16 +257,16 @@ footer a{color:var(--g2);font-weight:700}
   <div class="hd"><div><div class="eb">Ferramentas próprias</div><h2>Para além dos dashboards.<br><span class="grad">Ferramentas inteligentes.</span></h2></div><p>Aplicações que desenvolvi e que posso adaptar ao perfil, à liga e ao departamento de cada clube.</p></div>
   <div class="ai">
     <article class="aic">
-      <div class="aiv"><div class="pipe">
+      <div class="aiv" style="position:relative"><button class="play" data-v="scoutia" data-t="Scout IA" aria-label="Ver demonstração em vídeo">▶</button><div class="pipe">
         <div class="stp"><span class="n">1</span><div><b>Exportação Wyscout</b><small>Jogadores e métricas da liga</small></div></div>
         <div class="stp"><span class="n">2</span><div><b>Perfil pedido pelo clube</b><small>Posição, idade, características</small></div></div>
         <div class="stp" style="display:block"><div class="rank"><div><span>Jogador F</span><span class="b"><i style="width:92%"></i></span><span class="num">92%</span></div><div><span>Jogador G</span><span class="b"><i style="width:87%"></i></span><span class="num">87%</span></div><div><span>Jogador H</span><span class="b"><i style="width:81%"></i></span><span class="num">81%</span></div></div></div>
       </div></div>
-      <div class="aib"><div class="ty"><span>Recrutamento com IA</span><span class="badge">Ferramenta própria</span></div><h3>Scout IA</h3><p>Lê exportações Wyscout e ordena os jogadores pela proximidade ao perfil pedido. Reduz horas de triagem a uma lista curta para ver em vídeo.</p><div class="tags"><span>IA</span><span>Wyscout</span><span>Ranking por perfil</span></div></div>
+      <div class="aib"><div class="ty"><span>Recrutamento com IA</span><span class="badge">Ferramenta própria</span></div><h3>Scout IA</h3><p>Lê exportações Wyscout e ordena os jogadores pela proximidade ao perfil pedido. Reduz horas de triagem a uma lista curta para ver em vídeo.</p><div class="tags"><span>IA</span><span>Wyscout</span><span>Ranking por perfil</span></div><button class="lk" data-v="scoutia" data-t="Scout IA">Ver demonstração <span>▶</span></button></div>
     </article>
     <article class="aic">
-      <div class="aiv"><div class="ph"><span>Bem-estar hoje</span><div class="r"><b>7,8</b></div><span>Carga GPS, 7 dias</span><div class="mini"><i style="height:55%"></i><i style="height:72%"></i><i style="height:40%"></i><i style="height:84%"></i><i style="height:60%"></i><i class="h" style="height:96%"></i><i style="height:32%"></i></div></div></div>
-      <div class="aib"><div class="ty"><span>Monitorização de jogador</span><span class="badge">App web</span></div><h3>App de acompanhamento físico</h3><p>Feita para um fisioterapeuta acompanhar um jogador profissional em Inglaterra: bem-estar, carga GPS, dados de jogo, mapa de lesões e impacto das visitas, com histórico por época.</p><div class="tags"><span>Firebase</span><span>Telemóvel e tablet</span><span>Histórico por época</span></div></div>
+      <div class="aiv" style="position:relative"><button class="play" data-v="fisio" data-t="App de acompanhamento físico" aria-label="Ver demonstração em vídeo">▶</button><div class="ph"><span>Bem-estar hoje</span><div class="r"><b>7,8</b></div><span>Carga GPS, 7 dias</span><div class="mini"><i style="height:55%"></i><i style="height:72%"></i><i style="height:40%"></i><i style="height:84%"></i><i style="height:60%"></i><i class="h" style="height:96%"></i><i style="height:32%"></i></div></div></div>
+      <div class="aib"><div class="ty"><span>Monitorização de jogador</span><span class="badge">App web</span></div><h3>App de acompanhamento físico</h3><p>Feita para um fisioterapeuta acompanhar um jogador profissional em Inglaterra: bem-estar, carga GPS, dados de jogo, mapa de lesões e impacto das visitas, com histórico por época.</p><div class="tags"><span>Firebase</span><span>Telemóvel e tablet</span><span>Histórico por época</span></div><button class="lk" data-v="fisio" data-t="App de acompanhamento físico">Ver demonstração <span>▶</span></button></div>
     </article>
   </div>
 </div></section>
@@ -289,6 +301,7 @@ footer a{color:var(--g2);font-weight:700}
 
 <footer><span class="brand"><span class="mark" style="width:36px;height:36px">J<span>S</span></span>José Sereno</span><span>© 2026 José Sereno Fonseca</span><a href="#topo">Voltar ao topo ↑</a></footer>
 
+<dialog id="dlg" aria-label="Demonstração"><div class="dh"><div><b id="dlgT"></b><small>Demonstração com dados fictícios</small></div><button class="x" id="dlgX" aria-label="Fechar">✕</button></div><video id="dlgV" controls muted loop playsinline preload="none"></video></dialog>
 <script>
 {
 const cats={all:'Todos',scout:'Scouting',dash:'Dashboards',app:'Apps',plan:'Planeamento'};
@@ -301,15 +314,15 @@ const art={
   org:`<div class="al">Estrutura</div><div class="orgv"><span class="t">Direção desportiva</span><div><span>Médico</span><span>Performance</span><span>Logística</span><span>Scouting</span></div></div><div class="aft"><span>Processos</span><span>Reporte semanal por área</span></div>`
 };
 const work=[
-  {c:'dash',a:'dash',bg:'linear-gradient(135deg,#10213c,#1e3b6c 65%,#3c5ea0)',feat:'Em destaque',t:'Relatório semanal da equipa – Wyscout',d:'Dashboard visual da época, atualizado todas as semanas, consultado pela equipa técnica no tablet e exportado para PDF.',tags:['Wyscout','HTML','PDF']},
-  {c:'scout',a:'map',bg:'linear-gradient(135deg,#104f42,#168467)',t:'Mapeamento de ligas para clube brasileiro',d:'Equipas e jogadores das ligas portuguesas e espanholas, posição a posição, entregue por fases.',tags:['Wyscout','Excel','Scouting']},
-  {c:'scout',a:'db',bg:'linear-gradient(135deg,#15405e,#257a91)',t:'ScoutUP – base de dados de scouting',d:'Jogadores de Portugal, Espanha e Brasil numa base partilhada com a equipa técnica, com filtros por posição, idade e contrato.',tags:['Notion','Base de dados']},
-  {c:'app',a:'heat',bg:'linear-gradient(135deg,#30225e,#624b9c)',t:'Wellness do plantel – Índice de Hooper',d:'Registo diário de cerca de 25 jogadores, com alertas para a equipa técnica e o departamento médico.',tags:['Power BI','Google Sheets','Hooper']},
-  {c:'plan',a:'plan',bg:'linear-gradient(135deg,#603320,#a95e32)',t:'Plano desportivo-financeiro a 5 anos',d:'Modelo financeiro com dois cenários e apresentação em inglês para investidor estrangeiro.',tags:['Excel','Apresentação','Investidores']},
-  {c:'plan',a:'org',bg:'linear-gradient(135deg,#33475f,#537d9a)',t:'Organização do departamento desportivo',d:'Sistema de supervisão das áreas médica, performance, logística e scouting, com responsáveis e reporte semanal.',tags:['Processos','Gestão']}
+  {c:'dash',a:'dash',vid:'equipa',bg:'linear-gradient(135deg,#10213c,#1e3b6c 65%,#3c5ea0)',feat:'Em destaque',t:'Relatório semanal da equipa – Wyscout',d:'Dashboard visual da época, atualizado todas as semanas, consultado pela equipa técnica no tablet e exportado para PDF.',tags:['Wyscout','HTML','PDF']},
+  {c:'scout',a:'map',vid:'mapeamento',bg:'linear-gradient(135deg,#104f42,#168467)',t:'Mapeamento de ligas para clube brasileiro',d:'Equipas e jogadores das ligas portuguesas e espanholas, posição a posição, entregue por fases.',tags:['Wyscout','Excel','Scouting']},
+  {c:'scout',a:'db',vid:'scoutup',bg:'linear-gradient(135deg,#15405e,#257a91)',t:'ScoutUP – base de dados de scouting',d:'Jogadores de Portugal, Espanha e Brasil numa base partilhada com a equipa técnica, com filtros por posição, idade e contrato.',tags:['Notion','Base de dados']},
+  {c:'app',a:'heat',vid:'wellness',bg:'linear-gradient(135deg,#30225e,#624b9c)',t:'Wellness do plantel – Índice de Hooper',d:'Registo diário de cerca de 25 jogadores, com alertas para a equipa técnica e o departamento médico.',tags:['Power BI','Google Sheets','Hooper']},
+  {c:'plan',a:'plan',vid:'plano',bg:'linear-gradient(135deg,#603320,#a95e32)',t:'Plano desportivo-financeiro a 5 anos',d:'Modelo financeiro com dois cenários e apresentação em inglês para investidor estrangeiro.',tags:['Excel','Apresentação','Investidores']},
+  {c:'plan',a:'org',vid:'organizacao',bg:'linear-gradient(135deg,#33475f,#537d9a)',t:'Organização do departamento desportivo',d:'Sistema de supervisão das áreas médica, performance, logística e scouting, com responsáveis e reporte semanal.',tags:['Processos','Gestão']}
 ];
 const grid=document.getElementById('grid'),flt=document.getElementById('flt'),q=document.getElementById('q'),none=document.getElementById('none');
-grid.innerHTML=work.map(w=>`<article class="card" data-c="${w.c}"><div class="art" style="background:${w.bg}">${art[w.a]}</div><div class="cb"><div class="ty"><span>${cats[w.c]}</span>${w.feat?`<span class="badge">${w.feat}</span>`:''}</div><h3>${w.t}</h3><p>${w.d}</p><div class="tags">${w.tags.map(x=>`<span>${x}</span>`).join('')}</div><a class="lk" href="#contacto">Pedir demonstração <span>↗</span></a></div></article>`).join('');
+grid.innerHTML=work.map(w=>`<article class="card" data-c="${w.c}"><div class="art" style="background:${w.bg}">${art[w.a]}<button class="play" data-v="${w.vid}" data-t="${w.t}" aria-label="Ver demonstração em vídeo">▶</button></div><div class="cb"><div class="ty"><span>${cats[w.c]}</span>${w.feat?`<span class="badge">${w.feat}</span>`:''}</div><h3>${w.t}</h3><p>${w.d}</p><div class="tags">${w.tags.map(x=>`<span>${x}</span>`).join('')}</div><button class="lk" data-v="${w.vid}" data-t="${w.t}">Ver demonstração <span>▶</span></button></div></article>`).join('');
 const counts=k=>k==='all'?work.length:work.filter(w=>w.c===k).length;
 flt.innerHTML=Object.entries(cats).map(([k,v])=>`<button class="f" id="f-${k}" data-k="${k}" aria-pressed="${k==='all'}">${v}<span>${counts(k)}</span></button>`).join('');
 let act='all';
@@ -317,6 +330,11 @@ const apply=()=>{const s=q.value.trim().toLowerCase();let n=0;
   grid.querySelectorAll('.card').forEach(c=>{const ok=(act==='all'||c.dataset.c===act)&&(!s||c.textContent.toLowerCase().includes(s));c.hidden=!ok;if(ok)n++});none.hidden=n>0};
 flt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;act=b.dataset.k;flt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));apply()});
 q.addEventListener('input',apply);
+const dlg=document.getElementById('dlg'),dv=document.getElementById('dlgV');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;document.getElementById('dlgT').textContent=b.dataset.t;dv.poster='videos/'+b.dataset.v+'.jpg';dv.src='videos/'+b.dataset.v+'.mp4';if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');const pr=dv.play();if(pr)pr.catch(()=>{})});
+const closeD=()=>{dv.pause();dlg.close?dlg.close():dlg.removeAttribute('open')};
+document.getElementById('dlgX').onclick=closeD;dlg.addEventListener('click',e=>{if(e.target===dlg)closeD()});dlg.addEventListener('close',()=>dv.pause());
+
 
 const fig=document.getElementById('fig');const ns='http://www.w3.org/2000/svg';const s=document.createElementNS(ns,'svg');fig.appendChild(s);
 const v=[-.2,.4,.1,.6,.3,.9,.5,.8,.7,1.1,.9,1.3];
