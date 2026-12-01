@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>José Sereno Consultoria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE confident personal portfolio, dark analytics look as the person asked
+   IDEA an analyst's night-mode dashboard: glowing navy, gradient headlines, floating insight chips
+   PICTURE a tilted "Match insights" dashboard window with KPIs, a trend line and two floating chips
+   COLOUR fixed night palette: navy #070f1f, panels #101a33, ink #eef2fb, gradient lilac #c4a6ff to sky #7fb2ff, mint dot
+   TYPE Manrope 800 display + DM Sans text
+   LAYOUT laptop: copy left, dashboard right, then strip, summary, work grid, tools, services, about, contact; phone: stacked */
+:root{color-scheme:dark;--bg:#070f1f;--bg2:#0b1428;--panel:#101a33;--panel2:#15213f;--line:#22304f;--ink:#eef2fb;--mute:#9aa8c2;--soft:#6f7f9c;--g1:#c4a6ff;--g2:#7fb2ff;--g3:#79e0d6;--mint:#36bd89}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Manrope,"DM Sans",sans-serif;font-weight:800;margin:0;letter-spacing:-.03em;text-wrap:balance}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+.grad{background:linear-gradient(100deg,var(--g1),var(--g2) 60%,var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec{padding:clamp(64px,8vw,104px) max(7vw,18px)}
+.wrap{max-width:1180px;margin:0 auto}
+.eb{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:16px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px #36bd8926;flex:none}
+header{position:sticky;top:0;z-index:20;background:#070f1fe6;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:12px max(5vw,18px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;font:800 16px Manrope,sans-serif}
+.mark{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:13px;background:var(--panel2);border:1px solid var(--line);font:800 15px Manrope,sans-serif}
+.mark span{color:var(--g2)}
+.brand small{display:block;font:500 13px "DM Sans",sans-serif;color:var(--soft)}
+nav{display:flex;align-items:center;gap:4px 26px;flex-wrap:wrap;font-size:15px;font-weight:500;color:var(--mute)}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.navcta{background:linear-gradient(100deg,var(--g2),var(--g3));color:#061022;padding:10px 16px;border-radius:12px;font-weight:700}
+nav .navcta:hover{color:#061022}
+.btn{min-height:48px;padding:0 20px;border-radius:13px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;border:1px solid var(--line);background:var(--panel);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.f:focus-visible,nav a:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
+.btn.pri{background:linear-gradient(100deg,var(--g3),var(--g1));border:0;color:#081124}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.pill{font-size:13px;font-weight:600;padding:6px 12px;border-radius:9px;background:var(--panel);border:1px solid var(--line);color:var(--mute)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;background:radial-gradient(ellipse at 78% 35%,#1b2a5a 0,#0b1530 40%,transparent 70%),radial-gradient(circle at 10% 10%,#14204a 0,transparent 35%)}
+.who{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+.av{width:92px;height:92px;border-radius:50%;padding:4px;background:linear-gradient(140deg,var(--g3),var(--g1));flex:none}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.av div{width:100%;height:100%;border-radius:50%;background:var(--panel2);display:grid;place-items:center;font:800 30px Manrope,sans-serif}
+.who b{display:block;font:700 18px Manrope,sans-serif}
+.who small{color:var(--mute);font-size:14px}
+.hero h1{font-size:clamp(42px,5.4vw,72px);line-height:1.04;margin-bottom:24px}
+.hero p.d{color:var(--mute);font-size:17px;max-width:540px;margin-bottom:28px}
+.hero p.d b{color:var(--ink)}
+.vis{position:relative;padding:28px 12px}
+.win{background:linear-gradient(160deg,#121d3a,#0c1530);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 90px #0009;overflow:hidden;transform:perspective(1200px) rotateY(-5deg) rotateX(2deg)}
+.wtop{height:46px;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid var(--line);font-size:13px;font-weight:700;color:var(--soft)}
+.wtop i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px}
+.win .in{padding:20px;display:grid;gap:12px}
+.wt{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.wt h3{font-size:18px}
+.live{font-size:13px;font-weight:700;color:var(--mint);background:#36bd8918;border-radius:8px;padding:5px 9px;white-space:nowrap}
+.m2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.met{border:1px solid var(--line);border-radius:12px;padding:12px}
+.met span{font-size:13px;color:var(--soft)}
+.met b{display:block;font:800 24px Manrope,sans-serif}
+.met b small{font-size:13px;color:var(--soft)}
+.track{height:5px;border-radius:5px;background:#1e2a48;margin-top:8px;overflow:hidden}
+.track i{display:block;height:100%;background:linear-gradient(90deg,var(--g2),var(--g3))}
+.chart{border:1px solid var(--line);border-radius:12px;padding:12px}
+.chart b{font-size:14px}
+.chart small{display:block;font-size:13px;color:var(--soft)}
+.fig{position:relative;height:110px;margin-top:6px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.wb{display:flex;align-items:center;gap:14px}
+.donut{width:56px;height:56px;border-radius:50%;background:conic-gradient(var(--g2) 0 46%,var(--g1) 46% 72%,var(--g3) 72% 88%,#1e2a48 0);display:grid;place-items:center;flex:none}
+.donut::before{content:"";width:40px;height:40px;border-radius:50%;background:#0f1a35}
+.wb b{display:block;font-size:14px}
+.wb span{font-size:13px;color:var(--soft)}
+.chip{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;background:#f4f7ff;color:#14213d;border-radius:13px;box-shadow:0 14px 35px #0007;font-size:14px}
+.chip i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:800}
+.chip b{display:block;font-size:14px}
+.chip small{color:#66748c;font-size:13px}
+.c1{top:6px;left:-8px}.c2{bottom:0;right:-4px}
+@media(prefers-reduced-motion:no-preference){.chip{animation:fl 5s ease-in-out infinite}.c2{animation-delay:-2.5s}@keyframes fl{50%{transform:translateY(-8px)}}}
+.strip{display:flex;justify-content:center;flex-wrap:wrap;gap:12px clamp(24px,5vw,70px);padding:22px 20px;border-block:1px solid var(--line);font-size:14px;font-weight:700;color:var(--soft);background:var(--bg2)}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap;margin-bottom:36px}
+.hd h2{font-size:clamp(32px,4vw,50px);line-height:1.12}
+.hd>p{max-width:380px;color:var(--mute);font-size:15px}
+.sum{background:linear-gradient(160deg,#18234a,#111a36);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,36px);color:var(--mute);font-size:17px;display:grid;gap:14px}
+.sum b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:16px}
+.st{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--bg2)}
+.st b{display:block;font:800 30px Manrope,sans-serif;letter-spacing:-.02em}
+.st h3{font-size:16px;margin:8px 0 4px;letter-spacing:0}
+.st p{font-size:14px;color:var(--mute)}
+.tool{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.f{min-height:44px;padding:0 16px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--mute);font:600 14px "DM Sans",sans-serif;cursor:pointer}
+.f[aria-pressed=true]{background:var(--ink);color:#0b1428;border-color:var(--ink)}
+.f span{margin-left:6px;opacity:.6}
+.srch{min-height:44px;width:min(100%,260px);border-radius:11px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:16px "DM Sans",sans-serif;padding:0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px}
+.card{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg2);display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-5px);border-color:#3a4c78}
+.card[hidden]{display:none}
+.art{height:220px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;position:relative;overflow:hidden}
+.art::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:#ffffff0d}
+.art>*{position:relative;z-index:1}
+.al{font-size:13px;font-weight:700;opacity:.8}
+.aft{display:flex;justify-content:space-between;gap:8px;font-size:13px;opacity:.7}
+.big{font:800 24px/1.15 Manrope,sans-serif}
+.bars{display:flex;align-items:flex-end;gap:6px;height:46px}
+.bars i{flex:1;border-radius:4px 4px 0 0;background:#ffffffc0}
+.sheet{background:#ffffffee;color:#24433b;border-radius:9px;overflow:hidden;font-size:13px}
+.sheet div{display:grid;grid-template-columns:2.6em minmax(0,1fr) 2.6em;gap:6px;padding:4px 9px;border-bottom:1px solid #d9eae5}
+.sheet div:first-child{font-weight:700;background:#dff3ec}
+.cnt{display:flex;gap:8px}
+.cnt span{flex:1;background:#ffffff1c;border:1px solid #ffffff26;border-radius:10px;padding:8px}
+.cnt b{display:block;font:800 22px Manrope,sans-serif}
+.heat{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.heat i{height:11px;border-radius:2px}
+.orgv{display:grid;gap:8px;justify-items:center}
+.orgv div{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.orgv span{background:#ffffff1f;border:1px solid #ffffff38;border-radius:8px;padding:4px 9px;font-size:13px}
+.orgv .t{background:#fff;color:#3b2a70;font-weight:700}
+.cb{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ty{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--soft)}
+.badge{background:#7fb2ff1f;color:var(--g2);border-radius:6px;padding:3px 8px;font-size:13px}
+.cb h3{font-size:18px;line-height:1.35;letter-spacing:-.01em}
+.cb p{font-size:15px;color:var(--mute)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;padding:4px 9px;border-radius:7px;background:#fff;color:#2c3a55;font-weight:600}
+.lk{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;font-size:14px;font-weight:700;color:var(--g3)}
+.none{padding:30px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:16px}
+.ai{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px}
+.aic{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--bg2)}
+.aiv{padding:24px;background:radial-gradient(ellipse at 80% 0,#2a2f6e,#111a38 70%);min-height:280px;display:flex;align-items:center}
+.pipe{width:100%;border:1px solid var(--line);border-radius:16px;background:#0b1430;padding:16px;display:grid;gap:10px}
+.pipe .stp{border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;font-size:14px}
+.pipe .stp b{display:block;font-size:14px}
+.pipe .stp small{color:var(--soft);font-size:13px}
+.pipe .n{width:30px;height:30px;border-radius:9px;background:var(--panel2);display:grid;place-items:center;font-weight:800;color:var(--g2);flex:none}
+.rank{display:grid;gap:7px}
+.rank div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:13px}
+.rank .b{height:8px;border-radius:5px;background:#1e2a48;overflow:hidden}
+.rank .b i{display:block;height:100%;background:linear-gradient(90deg,var(--g2),var(--g1))}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.ph{margin:0 auto;width:190px;border:2px solid #3a4c78;border-radius:26px;padding:14px;background:#0b1430;display:grid;gap:10px}
+.ph .r{width:84px;height:84px;margin:0 auto;border-radius:50%;background:conic-gradient(var(--g3) 0 78%,#1e2a48 0);display:grid;place-items:center}
+.ph .r b{width:66px;height:66px;border-radius:50%;background:#0b1430;display:grid;place-items:center;font:800 22px Manrope,sans-serif}
+.ph .mini{display:flex;align-items:flex-end;gap:4px;height:44px}
+.ph .mini i{flex:1;border-radius:3px;background:var(--g2)}
+.ph .mini i.h{background:#ff7a90}
+.ph span{font-size:13px;color:var(--soft);text-align:center}
+.aib{padding:24px;display:grid;gap:10px}
+.aib h3{font-size:24px}
+.aib p{color:var(--mute)}
+.skills{background:var(--bg2);border-block:1px solid var(--line)}
+.sk{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:center}
+.sk h2{font-size:clamp(30px,3.6vw,44px);line-height:1.15}
+.sk>div>p{color:var(--mute);margin:18px 0}
+.skg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.skc{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:800 15px Manrope,sans-serif;margin-bottom:12px}
+.skc h3{font-size:17px;letter-spacing:-.01em;margin-bottom:6px}
+.skc p{font-size:14px;color:var(--mute)}
+.ab{display:grid;grid-template-columns:80px minmax(0,1fr) 260px;gap:30px;border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,40px);background:linear-gradient(160deg,#111b38,#0b1428)}
+.ab .mark{width:72px;height:72px;border-radius:22px;font-size:22px}
+.ab h2{font-size:28px;margin-bottom:14px}
+.ab p{color:var(--mute);margin-bottom:12px}
+.side{display:grid;gap:14px;border-left:1px solid var(--line);padding-left:24px;align-content:start}
+.side b{display:block;font-size:14px}
+.side small{color:var(--soft);font-size:13px}
+.ct{text-align:center;background:radial-gradient(ellipse at 50% 120%,#2a4f96,#0c1733 70%)}
+.ct .eb{justify-content:center}
+.ct h2{font-size:clamp(36px,5vw,58px);line-height:1.1}
+.ct p{color:#b8c6de;max-width:540px;margin:18px auto 28px}
+.ct .row{justify-content:center}
+.ct small{display:block;color:#9fb1cb;font-size:13px;margin-top:22px}
+footer{padding:24px max(5vw,18px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--soft)}
+footer a{color:var(--g2);font-weight:700}
+@media(max-width:900px){.hero,.sk{grid-template-columns:minmax(0,1fr)}.ab{grid-template-columns:minmax(0,1fr)}.side{border-left:0;border-top:1px solid var(--line);padding:18px 0 0;grid-template-columns:repeat(auto-fit,minmax(10em,1fr))}.win{transform:none}}
+@media(max-width:560px){.skg{grid-template-columns:minmax(0,1fr)}.c1{left:0}.c2{right:0}nav{font-size:14px;gap:4px 16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#topo"><span class="mark">J<span>S</span></span><span>José Sereno<small>Consultor de futebol e dados</small></span></a>
+  <nav><a href="#trabalho">Projetos</a><a href="#ferramentas">Ferramentas IA</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a><a class="navcta" href="#contacto">Vamos falar</a></nav>
+</div></header>
+
+<section class="sec hero" id="topo">
+  <div>
+    <div class="who"><div class="av"><img src="avatar.jpg" alt="José Sereno Fonseca" width="84" height="84"></div><div><b>Olá, sou o José</b><small>Analista de Dados · Business Development Specialist</small></div></div>
+    <div class="eb"><span class="dot"></span>Disponível para projetos de consultoria com clubes</div>
+    <h1>Dados que viram<br><span class="grad">decisões no relvado.</span></h1>
+    <p class="d">Sou <b>José Sereno Fonseca</b>, Analista de Dados e Business Development Specialist, com mestrado em Big Data Aplicado ao Futebol. Ajudo clubes a recrutar melhor, a ler o próprio rendimento e a organizar o departamento desportivo com ferramentas que a equipa técnica usa todas as semanas.</p>
+    <div class="row"><a class="btn pri" href="#trabalho">Ver os projetos</a><a class="btn" href="https://github.com/zecasereno">Perfil GitHub</a><a class="btn" href="#servicos">Serviços</a></div>
+    <div class="row" style="margin-top:26px;gap:8px"><span class="pill">Scouting</span><span class="pill">Análise Wyscout</span><span class="pill">Apps de monitorização</span></div>
+  </div>
+  <div class="vis">
+    <div class="win">
+      <div class="wtop"><span><i style="background:#f0a2a4"></i><i style="background:#eecb83"></i><i style="background:#83d4b2"></i></span>Match insights</div>
+      <div class="in">
+        <div class="wt"><h3>A época em dados</h3><span class="live">Vista exemplo</span></div>
+        <div class="m2">
+          <div class="met"><span>xG por jogo</span><b>1,42 <small>/ jogo</small></b><div class="track"><i style="width:71%"></i></div></div>
+          <div class="met"><span>Posse média</span><b>54 <small>%</small></b><div class="track"><i style="width:54%"></i></div></div>
+        </div>
+        <div class="chart"><b>Diferença de xG, últimos 12 jogos</b><small>Visualização ilustrativa</small><div class="fig" id="fig"></div></div>
+        <div class="wb"><div class="donut"></div><div><b>Dos dados à decisão</b><span>Recrutamento, rendimento, carga física</span></div></div>
+      </div>
+    </div>
+    <div class="chip c1"><i style="background:#eaf0ff;color:#4778ed">R</i><div><b>Recrutar</b><small>Perfis por posição</small></div></div>
+    <div class="chip c2"><i style="background:#e4f8f1;color:#1f9b74">A</i><div><b>Analisar</b><small>Rendimento semanal</small></div></div>
+  </div>
+</section>
+
+<div class="strip"><span>Scouting e recrutamento</span><span>Dashboards Wyscout</span><span>Apps de monitorização</span><span>Planeamento desportivo</span></div>
+
+<section class="sec" id="perfil"><div class="wrap">
+  <div class="hd"><div><div class="eb">Resumo do perfil</div><h2>Do relvado aos dados.<br><span class="grad">Focado em decisões úteis.</span></h2></div><p>Trabalho dentro de um clube todos os dias. Sei o que a equipa técnica e a direção precisam de ver, e em que formato.</p></div>
+  <div class="sum">
+    <p>Sou Analista de Dados e Business Development Specialist. Tenho experiência na direção desportiva de um clube do Campeonato de Portugal (recrutamento, logística, planeamento financeiro e gestão do departamento) e, antes disso, como Chief Scout. Construo as minhas próprias ferramentas: dashboards de análise, bases de dados de scouting, aplicações com IA e apps de monitorização física.</p>
+    <p>Agora ofereço esse trabalho a outros clubes como <b>consultor de scouting, análise de dados e estrutura desportiva</b>, em projetos fechados ou em acompanhamento mensal.</p>
+    <div class="row" style="gap:8px"><span class="pill">Recrutamento</span><span class="pill">Análise de rendimento</span><span class="pill">Monitorização de carga</span><span class="pill">Planeamento</span></div>
+  </div>
+  <div class="stats">
+    <div class="st"><b class="grad">65 pontos</b><h3>Época recorde</h3><p>Como Chief Scout de um clube da 4.ª divisão.</p></div>
+    <div class="st"><b class="grad">Quartos de final</b><h3>Taça de Portugal</h3><p>Na mesma época, eliminando um clube da I Liga.</p></div>
+    <div class="st"><b class="grad">8 projetos</b><h3>Entregues e em uso</h3><p>Scouting, dashboards, apps e planeamento.</p></div>
+    <div class="st"><b class="grad">PT · EN · ES</b><h3>Três línguas</h3><p>Trabalho com clubes em Portugal, Espanha e Brasil.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="trabalho" style="padding-top:0"><div class="wrap">
+  <div class="hd"><div><div class="eb">Trabalho realizado</div><h2>Projetos que transformam<br>jogos em <span class="grad">decisões.</span></h2></div><p>Clubes e jogadores não são identificados por confidencialidade. As imagens usam dados ilustrativos; as ferramentas reais são mostradas em reunião.</p></div>
+  <div class="tool"><div class="row" id="flt" role="group" aria-label="Filtrar projetos" style="gap:8px"></div><input class="srch" id="q" type="search" placeholder="Procurar projetos" aria-label="Procurar projetos"></div>
+  <div class="grid" id="grid"></div>
+  <p class="none" id="none" hidden>Nenhum projeto corresponde à pesquisa.</p>
+</div></section>
+
+<section class="sec" id="ferramentas" style="padding-top:0"><div class="wrap">
+  <div class="hd"><div><div class="eb">Ferramentas próprias</div><h2>Para além dos dashboards.<br><span class="grad">Ferramentas inteligentes.</span></h2></div><p>Aplicações que desenvolvi e que posso adaptar ao perfil, à liga e ao departamento de cada clube.</p></div>
+  <div class="ai">
+    <article class="aic">
+      <div class="aiv"><div class="pipe">
+        <div class="stp"><span class="n">1</span><div><b>Exportação Wyscout</b><small>Jogadores e métricas da liga</small></div></div>
+        <div class="stp"><span class="n">2</span><div><b>Perfil pedido pelo clube</b><small>Posição, idade, características</small></div></div>
+        <div class="stp" style="display:block"><div class="rank"><div><span>Jogador F</span><span class="b"><i style="width:92%"></i></span><span class="num">92%</span></div><div><span>Jogador G</span><span class="b"><i style="width:87%"></i></span><span class="num">87%</span></div><div><span>Jogador H</span><span class="b"><i style="width:81%"></i></span><span class="num">81%</span></div></div></div>
+      </div></div>
+      <div class="aib"><div class="ty"><span>Recrutamento com IA</span><span class="badge">Ferramenta própria</span></div><h3>Scout IA</h3><p>Lê exportações Wyscout e ordena os jogadores pela proximidade ao perfil pedido. Reduz horas de triagem a uma lista curta para ver em vídeo.</p><div class="tags"><span>IA</span><span>Wyscout</span><span>Ranking por perfil</span></div></div>
+    </article>
+    <article class="aic">
+      <div class="aiv"><div class="ph"><span>Bem-estar hoje</span><div class="r"><b>7,8</b></div><span>Carga GPS, 7 dias</span><div class="mini"><i style="height:55%"></i><i style="height:72%"></i><i style="height:40%"></i><i style="height:84%"></i><i style="height:60%"></i><i class="h" style="height:96%"></i><i style="height:32%"></i></div></div></div>
+      <div class="aib"><div class="ty"><span>Monitorização de jogador</span><span class="badge">App web</span></div><h3>App de acompanhamento físico</h3><p>Feita para um fisioterapeuta acompanhar um jogador profissional em Inglaterra: bem-estar, carga GPS, dados de jogo, mapa de lesões e impacto das visitas, com histórico por época.</p><div class="tags"><span>Firebase</span><span>Telemóvel e tablet</span><span>Histórico por época</span></div></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="sec skills" id="servicos"><div class="wrap sk">
+  <div><div class="eb">Serviços</div><h2>O que posso fazer<br><span class="grad">pelo seu clube.</span></h2><p>Contratáveis em separado ou em pacote, por projeto fechado ou avença mensal. Os preços seguem na proposta, depois de uma reunião de diagnóstico sem custo.</p><a class="btn" href="#contacto">Marcar reunião</a></div>
+  <div class="skg">
+    <div class="skc"><div class="ic" style="background:#7fb2ff22;color:#7fb2ff">S</div><h3>Scouting e recrutamento</h3><p>Mapeamento de ligas, shortlists por posição, relatórios de jogador e base de dados do clube.</p></div>
+    <div class="skc"><div class="ic" style="background:#79e0d622;color:#79e0d6">D</div><h3>Dashboards de análise</h3><p>Relatório semanal da equipa e da época, comparação do plantel e relatórios de adversário.</p></div>
+    <div class="skc"><div class="ic" style="background:#c4a6ff22;color:#c4a6ff">A</div><h3>Apps à medida</h3><p>Monitorização de bem-estar e carga física para equipa técnica, departamento médico ou fisioterapeuta.</p></div>
+    <div class="skc"><div class="ic" style="background:#ffc98a22;color:#ffc98a">P</div><h3>Planeamento e estrutura</h3><p>Planos desportivo-financeiros, apresentações a investidores e organização do departamento.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="sobre"><div class="wrap ab">
+  <div class="mark">J<span>S</span></div>
+  <div><div class="eb">Sobre mim</div><h2>Analista de dados que constrói as próprias ferramentas.</h2><p>Comecei no scouting, passei a Chief Scout e cheguei à direção desportiva de um clube. Pelo caminho tirei o mestrado em Big Data Aplicado ao Futebol e passei a desenvolver as ferramentas que me faltavam.</p><p>Trabalho com dados porque ajudam a decidir melhor, não para substituir o olho de quem vê jogos. Cada ferramenta que entrego é pensada para ser usada pela equipa do clube sem depender de mim.</p></div>
+  <div class="side">
+    <div><b>Formação</b><small>MSc Big Data Aplicado ao Futebol (UCAM)</small></div>
+    <div><b>Certificações</b><small>Hudl StatsBomb · Google Data Analytics</small></div>
+    <div><b>Mercados</b><small>Liga Portugal, Liga 2, Liga 3, Campeonato de Portugal, 1.ª RFEF</small></div>
+    <div><b>Línguas</b><small>Português, inglês, espanhol</small></div>
+  </div>
+</div></section>
+
+<section class="sec ct" id="contacto"><div class="wrap">
+  <div class="eb"><span class="dot"></span>Disponível para novos projetos</div>
+  <h2>Tem um desafio no clube?<br><span class="grad">Vamos resolvê-lo juntos.</span></h2>
+  <p>Para marcar uma reunião de diagnóstico, fale com quem lhe enviou esta página. Em 30 a 45 minutos percebemos o objetivo, o orçamento e o prazo, e a proposta segue por escrito.</p>
+  <div class="row"><a class="btn pri" href="#servicos">Ver serviços</a><a class="btn" href="https://github.com/zecasereno">GitHub</a></div>
+</div></section>
+
+<footer><span class="brand"><span class="mark" style="width:36px;height:36px">J<span>S</span></span>José Sereno</span><span>© 2026 José Sereno Fonseca</span><a href="#topo">Voltar ao topo ↑</a></footer>
+
+<script>
+{
+const cats={all:'Todos',scout:'Scouting',dash:'Dashboards',app:'Apps',plan:'Planeamento'};
+const art={
+  dash:`<div class="al">Análise de equipa</div><div class="big">Ler a época,<br>jogo a jogo.</div><div class="bars">${[50,70,40,85,60,92,55,78,66,88].map(h=>`<i style="height:${h}%"></i>`).join('')}</div><div class="aft"><span>Wyscout</span><span>xG · posse · duelos</span></div>`,
+  map:`<div class="al">Mapeamento de ligas</div><div class="sheet"><div><span>Pos.</span><span>Jogador</span><span class="num">Nota</span></div><div><span>DC</span><span>Jogador A · Liga 2</span><span class="num">8,1</span></div><div><span>LE</span><span>Jogador B · Liga 3</span><span class="num">7,8</span></div><div><span>MC</span><span>Jogador C · 1.ª RFEF</span><span class="num">7,6</span></div></div><div class="aft"><span>Excel</span><span>Portugal · Espanha</span></div>`,
+  db:`<div class="al">Base de dados</div><div class="cnt"><span><b>412</b>Portugal</span><span><b>268</b>Espanha</span><span><b>195</b>Brasil</span></div><div class="aft"><span>Notion</span><span>Posição · idade · contrato</span></div>`,
+  heat:`<div class="al">Wellness do plantel</div><div class="big">Quem está<br>em alerta hoje?</div><div class="heat">${Array.from({length:30},(_, i)=>{const v=(i*37+11)%17;return `<i style="background:${v<9?'#9ef0c8':v<14?'#ffffff70':v<16?'#ffd77a':'#ff8a9a'}"></i>`}).join('')}</div><div class="aft"><span>Índice de Hooper</span><span>Sono · fadiga · stress · dor</span></div>`,
+  plan:`<div class="al">Plano a 5 anos</div><div class="big">Dois cenários,<br>um plano.</div><svg viewBox="0 0 200 50" preserveAspectRatio="none" style="width:100%;height:50px"><polyline points="0,46 50,38 100,28 150,16 200,4" fill="none" stroke="#fff" stroke-width="3" vector-effect="non-scaling-stroke"/><polyline points="0,46 50,42 100,36 150,30 200,24" fill="none" stroke="#ffffff80" stroke-width="2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/></svg><div class="aft"><span>Excel · apresentação</span><span>Trajetória · conservador</span></div>`,
+  org:`<div class="al">Estrutura</div><div class="orgv"><span class="t">Direção desportiva</span><div><span>Médico</span><span>Performance</span><span>Logística</span><span>Scouting</span></div></div><div class="aft"><span>Processos</span><span>Reporte semanal por área</span></div>`
+};
+const work=[
+  {c:'dash',a:'dash',bg:'linear-gradient(135deg,#10213c,#1e3b6c 65%,#3c5ea0)',feat:'Em destaque',t:'Relatório semanal da equipa – Wyscout',d:'Dashboard visual da época, atualizado todas as semanas, consultado pela equipa técnica no tablet e exportado para PDF.',tags:['Wyscout','HTML','PDF']},
+  {c:'scout',a:'map',bg:'linear-gradient(135deg,#104f42,#168467)',t:'Mapeamento de ligas para clube brasileiro',d:'Equipas e jogadores das ligas portuguesas e espanholas, posição a posição, entregue por fases.',tags:['Wyscout','Excel','Scouting']},
+  {c:'scout',a:'db',bg:'linear-gradient(135deg,#15405e,#257a91)',t:'ScoutUP – base de dados de scouting',d:'Jogadores de Portugal, Espanha e Brasil numa base partilhada com a equipa técnica, com filtros por posição, idade e contrato.',tags:['Notion','Base de dados']},
+  {c:'app',a:'heat',bg:'linear-gradient(135deg,#30225e,#624b9c)',t:'Wellness do plantel – Índice de Hooper',d:'Registo diário de cerca de 25 jogadores, com alertas para a equipa técnica e o departamento médico.',tags:['Power BI','Google Sheets','Hooper']},
+  {c:'plan',a:'plan',bg:'linear-gradient(135deg,#603320,#a95e32)',t:'Plano desportivo-financeiro a 5 anos',d:'Modelo financeiro com dois cenários e apresentação em inglês para investidor estrangeiro.',tags:['Excel','Apresentação','Investidores']},
+  {c:'plan',a:'org',bg:'linear-gradient(135deg,#33475f,#537d9a)',t:'Organização do departamento desportivo',d:'Sistema de supervisão das áreas médica, performance, logística e scouting, com responsáveis e reporte semanal.',tags:['Processos','Gestão']}
+];
+const grid=document.getElementById('grid'),flt=document.getElementById('flt'),q=document.getElementById('q'),none=document.getElementById('none');
+grid.innerHTML=work.map(w=>`<article class="card" data-c="${w.c}"><div class="art" style="background:${w.bg}">${art[w.a]}</div><div class="cb"><div class="ty"><span>${cats[w.c]}</span>${w.feat?`<span class="badge">${w.feat}</span>`:''}</div><h3>${w.t}</h3><p>${w.d}</p><div class="tags">${w.tags.map(x=>`<span>${x}</span>`).join('')}</div><a class="lk" href="#contacto">Pedir demonstração <span>↗</span></a></div></article>`).join('');
+const counts=k=>k==='all'?work.length:work.filter(w=>w.c===k).length;
+flt.innerHTML=Object.entries(cats).map(([k,v])=>`<button class="f" id="f-${k}" data-k="${k}" aria-pressed="${k==='all'}">${v}<span>${counts(k)}</span></button>`).join('');
+let act='all';
+const apply=()=>{const s=q.value.trim().toLowerCase();let n=0;
+  grid.querySelectorAll('.card').forEach(c=>{const ok=(act==='all'||c.dataset.c===act)&&(!s||c.textContent.toLowerCase().includes(s));c.hidden=!ok;if(ok)n++});none.hidden=n>0};
+flt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;act=b.dataset.k;flt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));apply()});
+q.addEventListener('input',apply);
+
+const fig=document.getElementById('fig');const ns='http://www.w3.org/2000/svg';const s=document.createElementNS(ns,'svg');fig.appendChild(s);
+const v=[-.2,.4,.1,.6,.3,.9,.5,.8,.7,1.1,.9,1.3];
+const draw=()=>{const W=fig.clientWidth,H=fig.clientHeight,pl=26,pb=16,mn=-.5,mx=1.5;
+  const X=i=>pl+i/(v.length-1)*(W-pl-4),Y=y=>4+(mx-y)/(mx-mn)*(H-pb-4);
+  let o='';[-.5,0,.5,1,1.5].forEach(t=>{o+=`<line x1="${pl}" x2="${W}" y1="${Y(t)}" y2="${Y(t)}" stroke="#22304f"/><text x="${pl-6}" y="${Y(t)+4}" text-anchor="end" font-size="13" fill="#6f7f9c">${String(t).replace('.',',')}</text>`});
+  const pts=v.map((y,i)=>`${X(i)},${Y(y)}`).join(' ');
+  o+=`<defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7fb2ff" stop-opacity=".35"/><stop offset="1" stop-color="#7fb2ff" stop-opacity="0"/></linearGradient></defs><polygon points="${X(0)},${Y(mn)} ${pts} ${X(v.length-1)},${Y(mn)}" fill="url(#ga)"/><polyline points="${pts}" fill="none" stroke="#7fb2ff" stroke-width="2.5"/><circle cx="${X(v.length-1)}" cy="${Y(v[v.length-1])}" r="4" fill="#79e0d6"/>`;
+  s.innerHTML=o};
+const ro=new ResizeObserver(draw);ro.observe(fig);
+}
+</script>
+</body>
+</html>
