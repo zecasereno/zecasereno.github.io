@@ -41,7 +41,7 @@ nav .navcta:hover{color:#061022}
 .btn.pri{background:linear-gradient(100deg,var(--g3),var(--g1));border:0;color:#081124}
 .row{display:flex;gap:12px;flex-wrap:wrap}
 .pill{font-size:13px;font-weight:600;padding:6px 12px;border-radius:9px;background:var(--panel);border:1px solid var(--line);color:var(--mute)}
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;background:radial-gradient(ellipse at 78% 35%,#1b2a5a 0,#0b1530 40%,transparent 70%),radial-gradient(circle at 10% 10%,#14204a 0,transparent 35%)}
+.hero{padding-left:max(7vw,18px,calc((100% - 1180px)/2));padding-right:max(7vw,18px,calc((100% - 1180px)/2));display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;background:radial-gradient(ellipse at 78% 35%,#1b2a5a 0,#0b1530 40%,transparent 70%),radial-gradient(circle at 10% 10%,#14204a 0,transparent 35%)}
 .who{display:flex;align-items:center;gap:16px;margin-bottom:28px}
 .av{width:92px;height:92px;border-radius:50%;padding:4px;background:linear-gradient(140deg,var(--g3),var(--g1));flex:none}
 .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
@@ -238,7 +238,7 @@ footer a{color:var(--g2);font-weight:700}
   </div>
 </section>
 
-<div class="strip"><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Scouting e desporto</span><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboards Power BI e web</span><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h8M12 13v4"/></svg>Análise Excel</span><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Modelos financeiros</span><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Apps à medida</span></div>
+<div class="strip"><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Scouting e desporto</span><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboards Power BI e web</span><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h8M12 13v4"/></svg>Análise Excel</span><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Modelos financeiros</span><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Apps à medida</span></div>
 
 <section class="sec" id="perfil"><div class="wrap">
   <div class="hd"><div><div class="eb">Resumo do perfil</div><h2>Do relvado ao negócio.<br><span class="grad">Focado em decisões úteis.</span></h2></div><p>Trabalho com quem decide: direção desportiva, equipa técnica, gerência. Sei o que precisam de ver e em que formato.</p></div>
@@ -380,10 +380,10 @@ document.getElementById('dlgX').onclick=closeD;dlg.addEventListener('click',e=>{
 
 
 const fig=document.getElementById('fig');const ns='http://www.w3.org/2000/svg';const s=document.createElementNS(ns,'svg');fig.appendChild(s);
-const v=[-.2,.4,.1,.6,.3,.9,.5,.8,.7,1.1,.9,1.3];
-const draw=()=>{const W=fig.clientWidth,H=fig.clientHeight,pl=26,pb=16,mn=-.5,mx=1.5;
+const v=[.2,.55,.35,.7,.5,.95,.65,.85,.8,1.1,.95,1.3];
+const draw=()=>{const W=fig.clientWidth,H=fig.clientHeight,pl=26,pb=16,mn=0,mx=1.5;
   const X=i=>pl+i/(v.length-1)*(W-pl-4),Y=y=>4+(mx-y)/(mx-mn)*(H-pb-4);
-  let o='';[-.5,0,.5,1,1.5].forEach(t=>{o+=`<line x1="${pl}" x2="${W}" y1="${Y(t)}" y2="${Y(t)}" stroke="#22304f"/><text x="${pl-6}" y="${Y(t)+4}" text-anchor="end" font-size="13" fill="#6f7f9c">${String(t).replace('.',',')}</text>`});
+  let o='';[0,.5,1,1.5].forEach(t=>{o+=`<line x1="${pl}" x2="${W}" y1="${Y(t)}" y2="${Y(t)}" stroke="#22304f"/><text x="${pl-6}" y="${Y(t)+4}" text-anchor="end" font-size="13" fill="#6f7f9c">${String(t).replace('.',',')}</text>`});
   const pts=v.map((y,i)=>`${X(i)},${Y(y)}`).join(' ');
   o+=`<defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7fb2ff" stop-opacity=".35"/><stop offset="1" stop-color="#7fb2ff" stop-opacity="0"/></linearGradient></defs><polygon points="${X(0)},${Y(mn)} ${pts} ${X(v.length-1)},${Y(mn)}" fill="url(#ga)"/><polyline points="${pts}" fill="none" stroke="#7fb2ff" stroke-width="2.5"/><circle cx="${X(v.length-1)}" cy="${Y(v[v.length-1])}" r="4" fill="#79e0d6"/>`;
   s.innerHTML=o};
