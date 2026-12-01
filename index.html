@@ -152,6 +152,7 @@ dialog .x{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var
 .seg button{min-height:44px;padding:0 22px;border:0;border-radius:10px;background:none;color:var(--mute);font:700 15px Unbounded,sans-serif;cursor:pointer}
 .seg button[aria-selected=true]{background:linear-gradient(100deg,var(--g2),var(--g3));color:#051c23}
 .seg button:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
+@media(max-width:600px){.seg{display:flex;max-width:100%}.seg button{flex:1;padding:0 8px;font-size:12px}}
 .sgh{font-size:20px;margin:8px 0 14px;color:var(--mute);letter-spacing:0}
 .skg4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-bottom:22px}
 .badge.ex{background:#ffc98a22;color:#ffc98a}
@@ -172,6 +173,42 @@ dialog .x{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var
 .orb{position:absolute;left:-40px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--ink) 55%,transparent),transparent 65%);filter:blur(30px);opacity:.35;pointer-events:none;z-index:0}
 .vis>.win,.vis>.chip{position:relative;z-index:1}.vis>.chip{position:absolute;z-index:2}
 .track i{transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.ai2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:24px}
+.ac{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--bg2);display:flex;flex-direction:column}
+.av2{position:relative;height:300px;overflow:hidden;padding:26px 30px 0;background:radial-gradient(ellipse at 85% 10%,color-mix(in srgb,var(--g2) 22%,transparent),transparent 55%),radial-gradient(ellipse at 0% 100%,color-mix(in srgb,var(--g3) 18%,transparent),transparent 55%),var(--panel)}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:34px 34px;opacity:.35;mask-image:linear-gradient(#000,transparent)}
+.mw{position:relative;max-width:560px;margin:0 auto;border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;background:var(--bg2);padding:0 16px 16px;display:grid;gap:8px}
+.mt{display:flex;align-items:center;gap:10px;height:42px;border-bottom:1px solid var(--line);font-size:13px;font-weight:700;color:var(--soft);text-transform:none}
+.mt .tg{margin-left:auto;font-size:12px;padding:3px 8px;border-radius:6px;background:color-mix(in srgb,var(--g2) 18%,transparent);color:var(--g2)}
+.dots{display:flex;gap:5px}.dots i{width:8px;height:8px;border-radius:50%;background:#f0a2a4}.dots i:nth-child(2){background:#eecb83}.dots i:nth-child(3){background:#83d4b2}
+.mh{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--g3);margin-top:4px}
+.ps2{display:grid;grid-template-columns:auto auto 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--mute)}
+.ps2 b{display:block;color:var(--ink);font-size:13px}.ps2 small{font-size:12px;color:var(--soft)}
+.pn{font:700 12px Inter,sans-serif;color:var(--soft)}.ok{color:var(--g3)}
+.rank2{display:grid;gap:6px;padding:4px 2px 0}.rank2 div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:13px}
+.rank2 .b{height:7px;border-radius:5px;background:var(--line);overflow:hidden}.rank2 .b i{display:block;height:100%;background:linear-gradient(90deg,var(--g2),var(--g1))}
+.live2{width:8px;height:8px;border-radius:50%;background:var(--g3);box-shadow:0 0 0 4px color-mix(in srgb,var(--g3) 25%,transparent)}
+.ph2{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;padding:6px 4px}
+.ph2 .r{width:86px;height:86px;border-radius:50%;background:conic-gradient(var(--g3) 0 78%,var(--line) 0);display:grid;place-items:center}
+.ph2 .r b{width:68px;height:68px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font:700 22px Unbounded,sans-serif}
+.ph2 small{font-size:12px;color:var(--soft)}
+.ph2 .mini{display:flex;align-items:flex-end;gap:4px;height:46px;margin:4px 0}.ph2 .mini i{flex:1;border-radius:3px;background:var(--g2)}.ph2 .mini i.h{background:#ff7a90}
+.g4{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g4 span{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--mute)}.g4 svg{color:var(--g2)}
+.fchip{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:12px;background:var(--panel2);border:1px solid #2a3a63;font-size:13px;font-weight:600;color:var(--ink);box-shadow:0 10px 30px #0006}
+.fchip svg{color:var(--g3)}.fchip.f1{top:18px;right:18px}.fchip.f2{bottom:62px;left:14px}
+@media(prefers-reduced-motion:no-preference){.fchip{animation:fl 6s ease-in-out infinite}.fchip.f2{animation-delay:-3s}}
+.av2 .play{top:auto;bottom:16px;right:18px}
+.ab2{padding:26px 30px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--soft)}
+.pill2{padding:4px 10px;border-radius:999px;border:1px solid #2a3a63;background:var(--panel2);color:var(--g2);font-size:12px}
+.ab2 h3{font-size:clamp(20px,1.8vw,26px);line-height:1.2}
+.ab2 p{color:var(--mute)}
+.tg1,.tg2{display:flex;flex-wrap:wrap;gap:8px}
+.tg1 span{font-size:13px;padding:6px 12px;border-radius:9px;border:1px solid #2a3a63;background:var(--panel);color:#cfd9ee}
+.tg2 span{font-size:13px;padding:5px 11px;border-radius:9px;border:1px solid color-mix(in srgb,var(--g3) 35%,transparent);background:color-mix(in srgb,var(--g3) 10%,transparent);color:var(--g3)}
+.lk2{display:flex;gap:24px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.lk2 button,.lk2 a{background:none;border:0;padding:8px 0;min-height:44px;font:700 14px Inter,sans-serif;color:var(--g3);cursor:pointer}
+.lk2 a{color:var(--g2)}
 .none{padding:30px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:16px}
 .ai{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px}
 .aic{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--bg2)}
@@ -284,19 +321,38 @@ footer a{color:var(--g2);font-weight:700}
 </div></section>
 
 <section class="sec" id="ferramentas" style="padding-top:0"><div class="wrap">
-  <div class="hd"><div><div class="eb">Ferramentas próprias</div><h2>Para além dos dashboards.<br><span class="grad">Ferramentas inteligentes.</span></h2></div><p>Aplicações que desenvolvi e que posso adaptar ao perfil, à liga e ao departamento de cada clube.</p></div>
-  <div class="ai">
-    <article class="aic">
-      <div class="aiv" style="position:relative"><button class="play" data-v="scoutia" data-t="Scout IA" aria-label="Ver demonstração em vídeo">▶</button><div class="pipe">
-        <div class="stp"><span class="n">1</span><div><b>Exportação Wyscout</b><small>Jogadores e métricas da liga</small></div></div>
-        <div class="stp"><span class="n">2</span><div><b>Perfil pedido pelo clube</b><small>Posição, idade, características</small></div></div>
-        <div class="stp" style="display:block"><div class="rank"><div><span>Jogador F</span><span class="b"><i style="width:92%"></i></span><span class="num">92%</span></div><div><span>Jogador G</span><span class="b"><i style="width:87%"></i></span><span class="num">87%</span></div><div><span>Jogador H</span><span class="b"><i style="width:81%"></i></span><span class="num">81%</span></div></div></div>
-      </div></div>
-      <div class="aib"><div class="ty"><span>Recrutamento com IA</span><span class="badge">Ferramenta própria</span></div><h3>Scout IA</h3><p>Lê exportações Wyscout e ordena os jogadores pela proximidade ao perfil pedido. Reduz horas de triagem a uma lista curta para ver em vídeo.</p><div class="tags"><span>IA</span><span>Wyscout</span><span>Ranking por perfil</span></div><button class="lk" data-v="scoutia" data-t="Scout IA">Ver demonstração <span>▶</span></button></div>
+  <div class="hd"><div><div class="eb"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg> Ferramentas próprias com IA</div><h2>Para além dos dashboards.<br><span class="grad">Ferramentas inteligentes.</span></h2></div><p>Aplicações que desenvolvi e uso no dia a dia. Adapto-as ao perfil, à liga e ao departamento de cada clube ou jogador. Os casos reais estão identificados.</p></div>
+  <div class="ai2">
+    <article class="ac">
+      <div class="av2"><div class="grid-bg"></div>
+        <div class="mw"><div class="mt"><span class="dots"><i></i><i></i><i></i></span>Scout IA / ranking por perfil<span class="tg">Projeto</span></div>
+          <div class="mh"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg> Pipeline de recrutamento</div><div class="ps2"><span class="pn">01</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><div><b>Exportação Wyscout</b><small>Jogadores e métricas da liga</small></div><span class="ok"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></span></div><div class="ps2"><span class="pn">02</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><div><b>Perfil pedido pelo clube</b><small>Posição, idade, características</small></div><span class="ok"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></span></div><div class="ps2"><span class="pn">03</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><div><b>Ranking por proximidade</b><small>Lista curta para ver em vídeo</small></div><span class="ok"></span></div><div class="rank2"><div><span>Jogador F</span><span class="b"><i style="width:92%"></i></span><span class="num">92%</span></div><div><span>Jogador G</span><span class="b"><i style="width:87%"></i></span><span class="num">87%</span></div></div></div>
+        <span class="fchip f1"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg> Wyscout · IA</span><span class="fchip f2"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg> Shortlist por posição</span>
+        <button class="play" data-v="scoutia" data-t="Scout IA" aria-label="Ver demonstração em vídeo">▶</button>
+      </div>
+      <div class="ab2"><div class="meta"><span>Recrutamento com IA</span><span class="pill2">Ferramenta própria</span></div>
+        <h3>Scout IA · ranking de jogadores por perfil</h3>
+        <p>Lê as exportações Wyscout de uma liga, compara cada jogador com o perfil pedido pelo clube e devolve uma lista curta ordenada por proximidade. Horas de triagem passam a minutos, e o olho do observador fica para o que interessa: ver os jogos.</p>
+        <div class="tg1"><span>Importação Wyscout</span><span>Perfil por posição</span><span>Ranking por proximidade</span><span>Shortlist</span></div>
+        <div class="tg2"><span>Wyscout</span><span>IA</span><span>Scouting</span></div>
+        <div class="lk2"><button data-v="scoutia" data-t="Scout IA">Ver demonstração ▶</button><a href="#contacto">Pedir acesso ↗</a></div>
+      </div>
     </article>
-    <article class="aic">
-      <div class="aiv" style="position:relative"><button class="play" data-v="fisio" data-t="App de acompanhamento físico" aria-label="Ver demonstração em vídeo">▶</button><div class="ph"><span>Bem-estar hoje</span><div class="r"><b>7,8</b></div><span>Carga GPS, 7 dias</span><div class="mini"><i style="height:55%"></i><i style="height:72%"></i><i style="height:40%"></i><i style="height:84%"></i><i style="height:60%"></i><i class="h" style="height:96%"></i><i style="height:32%"></i></div></div></div>
-      <div class="aib"><div class="ty"><span>Monitorização de jogador</span><span class="badge">App web</span></div><h3>App de acompanhamento físico</h3><p>Feita para um fisioterapeuta acompanhar um jogador profissional em Inglaterra: bem-estar, carga GPS, dados de jogo, mapa de lesões e impacto das visitas, com histórico por época.</p><div class="tags"><span>Firebase</span><span>Telemóvel e tablet</span><span>Histórico por época</span></div><button class="lk" data-v="fisio" data-t="App de acompanhamento físico">Ver demonstração <span>▶</span></button></div>
+    <article class="ac">
+      <div class="av2"><div class="grid-bg"></div>
+        <div class="mw mw2"><div class="mt"><span class="live2"></span>App de acompanhamento<span class="tg">Caso real</span></div>
+          <div class="ph2"><div class="r"><b>7,8</b></div><div><small>Bem-estar hoje</small><div class="mini"><i style="height:55%" class=""></i><i style="height:72%" class=""></i><i style="height:40%" class=""></i><i style="height:84%" class=""></i><i style="height:60%" class=""></i><i style="height:96%" class="h"></i><i style="height:32%" class=""></i><i style="height:58%" class=""></i><i style="height:70%" class=""></i><i style="height:45%" class=""></i><i style="height:88%" class=""></i><i style="height:64%" class=""></i></div><small>Carga GPS, 12 dias</small></div></div>
+          <div class="g4"><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/></svg> Bem-estar diário</span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/></svg> Carga GPS</span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v7M8 22l4-7 4 7M7 11h10"/></svg> Mapa de lesões</span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-4M11 16V8M15 16v-6"/></svg> Impacto das visitas</span></div></div>
+        <span class="fchip f1"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg> Firebase · PWA</span><span class="fchip f2"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg> Dados diários do fisioterapeuta</span>
+        <button class="play" data-v="fisio" data-t="App de acompanhamento físico" aria-label="Ver demonstração em vídeo">▶</button>
+      </div>
+      <div class="ab2"><div class="meta"><span>Monitorização de jogador</span><span class="pill2">Caso real · Inglaterra</span></div>
+        <h3>App de acompanhamento físico de um jogador profissional</h3>
+        <p>Feita com o fisioterapeuta de um jogador profissional em Inglaterra. Junta bem-estar diário, carga GPS, dados de jogo, mapa de lesões e o impacto de cada visita, com histórico por época para comparar a evolução.</p>
+        <div class="tg1"><span>Bem-estar diário</span><span>Carga GPS</span><span>Mapa de lesões</span><span>Histórico por época</span></div>
+        <div class="tg2"><span>Firebase</span><span>PWA</span><span>RGPD</span></div>
+        <div class="lk2"><button data-v="fisio" data-t="App de acompanhamento físico">Ver demonstração ▶</button><a href="#contacto">Quero uma igual ↗</a></div>
+      </div>
     </article>
   </div>
 </div></section>
