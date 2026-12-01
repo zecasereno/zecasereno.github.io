@@ -152,6 +152,7 @@ dialog .x{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var
 .sgh{font-size:20px;margin:8px 0 14px;color:var(--mute);letter-spacing:0}
 .skg4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-bottom:22px}
 .badge.ex{background:#ffc98a22;color:#ffc98a}
+.rows2{display:grid;gap:4px}.rows2 div{height:8px;border-radius:4px;background:#ffffff1a;overflow:hidden}.rows2 i{display:block;height:100%;border-radius:4px}
 .none{padding:30px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:16px}
 .ai{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px}
 .aic{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--bg2)}
@@ -213,11 +214,11 @@ footer a{color:var(--g2);font-weight:700}
 <section class="sec hero" id="topo">
   <div>
     <div class="who"><div class="av"><img src="avatar.jpg" alt="José Sereno Fonseca" width="84" height="84"></div><div><b>Olá, sou o José</b><small>Analista de Dados · Business Development Specialist</small></div></div>
-    <div class="eb"><span class="dot"></span>Disponível para projetos com clubes e empresas</div>
+    <div class="eb"><span class="dot"></span>Disponível para projetos com clubes, empresas e jogadores</div>
     <h1>Dados que viram<br><span class="grad">melhores decisões.</span></h1>
-    <p class="d">Sou <b>José Sereno Fonseca</b>, Analista de Dados e Business Development Specialist, com mestrado em Big Data Aplicado ao Futebol. Ajudo <b>clubes</b> a recrutar melhor e a ler o próprio rendimento, e ajudo <b>empresas</b> a acompanhar vendas, margens e tesouraria. Entrego dashboards, análises em Excel, modelos financeiros e apps que a equipa usa todas as semanas.</p>
+    <p class="d">Sou <b>José Sereno Fonseca</b>, Analista de Dados e Business Development Specialist, com mestrado em Big Data Aplicado ao Futebol. Ajudo <b>clubes</b> a recrutar melhor e a ler o próprio rendimento, <b>empresas</b> a acompanhar vendas, margens e tesouraria, e <b>jogadores</b> a acompanhar a condição física e o rendimento ao longo da época. Entrego dashboards, análises em Excel, modelos financeiros e apps que a equipa usa todas as semanas.</p>
     <div class="row"><a class="btn pri" href="#trabalho">Ver os projetos</a><a class="btn" href="https://github.com/zecasereno">Perfil GitHub</a><a class="btn" href="#servicos">Serviços</a></div>
-    <div class="row" style="margin-top:26px;gap:8px"><span class="pill">Clubes de futebol</span><span class="pill">Empresas e PME</span><span class="pill">Power BI · Excel · Web</span></div>
+    <div class="row" style="margin-top:26px;gap:8px"><span class="pill">Clubes de futebol</span><span class="pill">Empresas e PME</span><span class="pill">Jogadores</span><span class="pill">Power BI · Excel · Web</span></div>
   </div>
   <div class="vis">
     <div class="win">
@@ -229,7 +230,7 @@ footer a{color:var(--g2);font-weight:700}
           <div class="met"><span>xG por jogo</span><b>1,42 <small>/ jogo</small></b><div class="track"><i style="width:71%"></i></div></div>
         </div>
         <div class="chart"><b>Tendência, últimos 12 períodos</b><small>Visualização ilustrativa</small><div class="fig" id="fig"></div></div>
-        <div class="wb"><div class="donut"></div><div><b>Dos dados à decisão</b><span>Desporto, vendas, finanças, operações</span></div></div>
+        <div class="wb"><div class="donut"></div><div><b>Dos dados à decisão</b><span>Clubes, jogadores e empresas</span></div></div>
       </div>
     </div>
     <div class="chip c1"><i style="background:#eaf0ff;color:#4778ed">C</i><div><b>Clubes</b><small>Scouting e rendimento</small></div></div>
@@ -243,7 +244,7 @@ footer a{color:var(--g2);font-weight:700}
   <div class="hd"><div><div class="eb">Resumo do perfil</div><h2>Do relvado ao negócio.<br><span class="grad">Focado em decisões úteis.</span></h2></div><p>Trabalho com quem decide: direção desportiva, equipa técnica, gerência. Sei o que precisam de ver e em que formato.</p></div>
   <div class="sum">
     <p>Sou Analista de Dados e Business Development Specialist. Tenho experiência na direção desportiva de um clube do Campeonato de Portugal (recrutamento, logística, planeamento financeiro e gestão do departamento) e, antes disso, como Chief Scout. Construo as minhas próprias ferramentas: dashboards de análise, bases de dados de scouting, aplicações com IA e apps de monitorização física.</p>
-    <p>Faço o mesmo trabalho para <b>clubes e empresas</b>: dashboards de gestão, análise em Excel, modelos financeiros, segmentação de clientes e apps à medida, em projetos fechados ou em acompanhamento mensal.</p>
+    <p>Faço o mesmo trabalho para <b>clubes, empresas e jogadores</b>: dashboards de gestão, análise em Excel, modelos financeiros, segmentação de clientes e apps à medida, em projetos fechados ou em acompanhamento mensal.</p>
     <div class="row" style="gap:8px"><span class="pill">Recrutamento</span><span class="pill">Análise de rendimento</span><span class="pill">Vendas e KPIs</span><span class="pill">Finanças e tesouraria</span><span class="pill">Planeamento</span></div>
   </div>
   <div class="stats">
@@ -256,8 +257,8 @@ footer a{color:var(--g2);font-weight:700}
 </div></section>
 
 <section class="sec" id="trabalho" style="padding-top:0"><div class="wrap">
-  <div class="hd"><div><div class="eb">Trabalho realizado</div><h2>Projetos que transformam<br>dados em <span class="grad">decisões.</span></h2></div><p>Clubes, empresas e pessoas não são identificados por confidencialidade. Os vídeos de demonstração usam dados fictícios; as ferramentas reais são mostradas em reunião.</p></div>
-  <div class="seg" id="area" role="tablist" aria-label="Área"><button role="tab" id="a-sport" data-a="sport" aria-selected="true">Desporto</button><button role="tab" id="a-biz" data-a="biz" aria-selected="false">Empresas</button></div>
+  <div class="hd"><div><div class="eb">Trabalho realizado</div><h2>Projetos que transformam<br>dados em <span class="grad">decisões.</span></h2></div><p>Clubes, empresas e jogadores não são identificados por confidencialidade. Os vídeos de demonstração usam dados fictícios; as ferramentas reais são mostradas em reunião.</p></div>
+  <div class="seg" id="area" role="tablist" aria-label="Área"><button role="tab" id="a-sport" data-a="sport" aria-selected="true">Clubes</button><button role="tab" id="a-player" data-a="player" aria-selected="false">Jogadores</button><button role="tab" id="a-biz" data-a="biz" aria-selected="false">Empresas</button></div>
   <div class="tool"><div class="row" id="flt" role="group" aria-label="Filtrar projetos" style="gap:8px"></div><input class="srch" id="q" type="search" placeholder="Procurar projetos" aria-label="Procurar projetos"></div>
   <div class="grid" id="grid"></div>
   <p class="none" id="none" hidden>Nenhum projeto corresponde à pesquisa.</p>
@@ -282,13 +283,20 @@ footer a{color:var(--g2);font-weight:700}
 </div></section>
 
 <section class="sec skills" id="servicos"><div class="wrap">
-  <div class="hd"><div><div class="eb">Serviços</div><h2>O que posso fazer<br><span class="grad">pelo seu clube ou empresa.</span></h2></div><p>Contratáveis em separado ou em pacote, por projeto fechado ou avença mensal. Os preços seguem na proposta, depois de uma reunião de diagnóstico sem custo.</p></div>
+  <div class="hd"><div><div class="eb">Serviços</div><h2>O que posso fazer<br><span class="grad">pelo seu clube, carreira ou empresa.</span></h2></div><p>Contratáveis em separado ou em pacote, por projeto fechado ou avença mensal. Os preços seguem na proposta, depois de uma reunião de diagnóstico sem custo.</p></div>
   <h3 class="sgh">Para clubes</h3>
   <div class="skg4">
     <div class="skc"><div class="ic" style="background:#7fb2ff22;color:#7fb2ff">S</div><h3>Scouting e recrutamento</h3><p>Mapeamento de ligas, shortlists por posição, relatórios de jogador e base de dados do clube.</p></div>
     <div class="skc"><div class="ic" style="background:#79e0d622;color:#79e0d6">D</div><h3>Dashboards de análise</h3><p>Relatório semanal da equipa e da época, comparação do plantel e relatórios de adversário.</p></div>
     <div class="skc"><div class="ic" style="background:#c4a6ff22;color:#c4a6ff">A</div><h3>Apps à medida</h3><p>Monitorização de bem-estar e carga física para equipa técnica, departamento médico ou fisioterapeuta.</p></div>
     <div class="skc"><div class="ic" style="background:#ffc98a22;color:#ffc98a">P</div><h3>Planeamento e estrutura</h3><p>Planos desportivo-financeiros, apresentações a investidores e organização do departamento.</p></div>
+  </div>
+  <h3 class="sgh">Para jogadores</h3>
+  <div class="skg4">
+    <div class="skc"><div class="ic" style="background:#79e0d622;color:#79e0d6">F</div><h3>Acompanhamento físico</h3><p>App própria com bem-estar diário, carga, minutos e lesões, partilhada com o fisioterapeuta ou preparador.</p></div>
+    <div class="skc"><div class="ic" style="background:#7fb2ff22;color:#7fb2ff">R</div><h3>Relatório de rendimento</h3><p>Relatórios mensais ou de época com dados de jogo e comparação com a média da posição na liga.</p></div>
+    <div class="skc"><div class="ic" style="background:#ffc98a22;color:#ffc98a">D</div><h3>Dossier para o mercado</h3><p>Perfil com números e destaques para o agente apresentar a clubes na janela de transferências.</p></div>
+    <div class="skc"><div class="ic" style="background:#c4a6ff22;color:#c4a6ff">C</div><h3>Confidencialidade</h3><p>Os dados de saúde e rendimento são do jogador. Ficam privados e são tratados segundo o RGPD.</p></div>
   </div>
   <h3 class="sgh">Para empresas</h3>
   <div class="skg4">
@@ -313,7 +321,7 @@ footer a{color:var(--g2);font-weight:700}
 
 <section class="sec ct" id="contacto"><div class="wrap">
   <div class="eb"><span class="dot"></span>Disponível para novos projetos</div>
-  <h2>Tem um desafio no clube ou na empresa?<br><span class="grad">Vamos resolvê-lo juntos.</span></h2>
+  <h2>Tem um desafio no clube, na carreira ou na empresa?<br><span class="grad">Vamos resolvê-lo juntos.</span></h2>
   <p>Para marcar uma reunião de diagnóstico, fale com quem lhe enviou esta página. Em 30 a 45 minutos percebemos o objetivo, o orçamento e o prazo, e a proposta segue por escrito.</p>
   <div class="row"><a class="btn pri" href="#servicos">Ver serviços</a><a class="btn" href="https://github.com/zecasereno">GitHub</a></div>
 </div></section>
@@ -323,8 +331,10 @@ footer a{color:var(--g2);font-weight:700}
 <dialog id="dlg" aria-label="Demonstração"><div class="dh"><div><b id="dlgT"></b><small>Demonstração com dados fictícios</small></div><button class="x" id="dlgX" aria-label="Fechar">✕</button></div><video id="dlgV" controls muted loop playsinline preload="none"></video></dialog>
 <script>
 {
-const catsA={sport:{all:'Todos',scout:'Scouting',dash:'Dashboards',app:'Apps',plan:'Planeamento'},biz:{all:'Todos',kpi:'Vendas e KPIs',fin:'Finanças',cli:'Clientes',ops:'Operações'}};const cats=Object.assign({},catsA.sport,catsA.biz);
+const catsA={sport:{all:'Todos',scout:'Scouting',dash:'Dashboards',app:'Apps',plan:'Planeamento'},biz:{all:'Todos',kpi:'Vendas e KPIs',fin:'Finanças',cli:'Clientes',ops:'Operações'},player:{all:'Todos',fis:'Físico',ren:'Rendimento'}};const cats=Object.assign({},catsA.sport,catsA.biz,catsA.player);
 const art={
+  jog:`<div class="al">Rendimento individual</div><div class="big">O jogador vs<br>a média da posição.</div><div class="rows2">${[[86,62],[82,72],[80,64]].map(r=>`<div><i style="width:${r[0]}%;background:#9ef0c8"></i></div><div><i style="width:${r[1]}%;background:#ffffff70"></i></div>`).join('')}</div><div class="aft"><span>Wyscout · Excel</span><span>Época · jogo a jogo</span></div>`,
+  fis:`<div class="al">Acompanhamento físico</div><div class="big">Bem-estar, carga<br>e lesões num só sítio.</div><div class="bars">${[55,72,40,84,60,96,32,58,70,45,88,64].map(h=>`<i style="height:${h}%;${h>90?'background:#ffb3bd':''}"></i>`).join('')}</div><div class="aft"><span>App web · Firebase</span><span>Telemóvel e tablet</span></div>`,
   vendas:`<div class="al">Vendas e KPIs</div><div class="big">Faturação vs<br>objetivo, mês a mês.</div><div class="bars">${[48,55,60,57,64,70,63,52,68,76,73].map(h=>`<i style="height:${h}%"></i>`).join('')}</div><div class="aft"><span>Power BI · Excel</span><span>Margem · canais · clientes</span></div>`,
   fin:`<div class="al">Modelo financeiro</div><div class="big">Três cenários,<br>uma decisão.</div><svg viewBox="0 0 200 50" preserveAspectRatio="none" style="width:100%;height:50px"><polyline points="0,46 50,36 100,24 150,12 200,2" fill="none" stroke="#9ef0c8" stroke-width="3" vector-effect="non-scaling-stroke"/><polyline points="0,46 50,40 100,32 150,22 200,14" fill="none" stroke="#fff" stroke-width="3" vector-effect="non-scaling-stroke"/><polyline points="0,47 50,44 100,40 150,35 200,30" fill="none" stroke="#ffb3bd" stroke-width="2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/></svg><div class="aft"><span>Excel</span><span>Receita · EBITDA · payback</span></div>`,
   cli:`<div class="al">Segmentação de clientes</div><div class="big">Quem compra,<br>quem está em risco.</div><div class="cnt"><span><b>74</b>VIP</span><span><b>212</b>Fiéis</span><span><b>86</b>Em risco</span></div><div class="aft"><span>Excel · Python</span><span>Frequência · valor</span></div>`,
@@ -338,6 +348,8 @@ const art={
   org:`<div class="al">Estrutura</div><div class="orgv"><span class="t">Direção desportiva</span><div><span>Médico</span><span>Performance</span><span>Logística</span><span>Scouting</span></div></div><div class="aft"><span>Processos</span><span>Reporte semanal por área</span></div>`
 };
 const work=[
+  {ar:'player',c:'fis',a:'fis',vid:'fisio',bg:'linear-gradient(135deg,#104f42,#168467)',feat:'Caso real',t:'App de acompanhamento físico de um jogador profissional',d:'Feita com o fisioterapeuta de um jogador profissional em Inglaterra: bem-estar diário, carga GPS, dados de jogo, mapa de lesões e impacto das visitas, com histórico por época.',tags:['App web','Firebase','Fisioterapia']},
+  {ar:'player',c:'ren',a:'jog',vid:'jogador',bg:'linear-gradient(135deg,#10213c,#1e3b6c 65%,#3c5ea0)',ex:1,t:'Relatório de rendimento individual',d:'Minutos, golos, nota por jogo, mapa de ações e comparação com a média da posição na liga. Serve para o jogador, o agente e para mostrar a clubes.',tags:['Wyscout','Excel','Mercado']},
   {ar:'biz',c:'kpi',a:'vendas',vid:'vendas',bg:'linear-gradient(135deg,#10213c,#1e3b6c 65%,#3c5ea0)',t:'Dashboard de vendas e KPIs comerciais',d:'Faturação vs objetivo, margem por família de produto, vendas por canal e top clientes, atualizado todos os meses.',tags:['Power BI','Excel','KPIs']},
   {ar:'biz',c:'fin',a:'fin',vid:'financeiro',bg:'linear-gradient(135deg,#104f42,#168467)',t:'Modelo financeiro e plano de negócio',d:'Receita, EBITDA e payback em três cenários, com pressupostos editáveis e apresentação para investidores e bancos.',tags:['Excel','Cenários','Investidores']},
   {ar:'biz',c:'cli',a:'cli',vid:'clientes',bg:'linear-gradient(135deg,#30225e,#624b9c)',ex:1,t:'Segmentação de clientes',d:'Agrupa os clientes por frequência e valor de compra e assinala os que estão em risco, com a ação recomendada para cada grupo.',tags:['Excel','Python','Clientes']},
