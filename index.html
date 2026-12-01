@@ -153,6 +153,18 @@ dialog .x{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var
 .skg4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-bottom:22px}
 .badge.ex{background:#ffc98a22;color:#ffc98a}
 .rows2{display:grid;gap:4px}.rows2 div{height:8px;border-radius:4px;background:#ffffff1a;overflow:hidden}.rows2 i{display:block;height:100%;border-radius:4px}
+.tkw{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:48px;align-items:center}
+.tkw h2{font-size:clamp(30px,3.6vw,46px);line-height:1.12}
+.tkw p{color:var(--mute);margin:18px 0;max-width:460px}
+.tl{color:var(--g2);font-weight:700;font-size:15px}
+.tkg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tk{border:1px solid var(--line);border-radius:18px;padding:22px;background:linear-gradient(160deg,#111b38,#0b1428)}
+.tk h3{display:flex;align-items:center;gap:10px;font-size:18px;letter-spacing:-.01em;margin-bottom:14px}
+.tk h3 svg{color:var(--g2);flex:none}
+.tkc{display:flex;flex-wrap:wrap;gap:8px}
+.tkc span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--panel2);border:1px solid #2a3a63;color:#cfd9ee}
+@media(max-width:900px){.tkw{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tkg{grid-template-columns:minmax(0,1fr)}}
 .none{padding:30px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:16px}
 .ai{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px}
 .aic{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--bg2)}
@@ -280,6 +292,11 @@ footer a{color:var(--g2);font-weight:700}
       <div class="aib"><div class="ty"><span>Monitorização de jogador</span><span class="badge">App web</span></div><h3>App de acompanhamento físico</h3><p>Feita para um fisioterapeuta acompanhar um jogador profissional em Inglaterra: bem-estar, carga GPS, dados de jogo, mapa de lesões e impacto das visitas, com histórico por época.</p><div class="tags"><span>Firebase</span><span>Telemóvel e tablet</span><span>Histórico por época</span></div><button class="lk" data-v="fisio" data-t="App de acompanhamento físico">Ver demonstração <span>▶</span></button></div>
     </article>
   </div>
+</div></section>
+
+<section class="sec" id="competencias"><div class="wrap tkw">
+  <div><div class="eb">Ferramentas e competências</div><h2>Ferramentas para explorar.<br><span class="grad">Competências para explicar.</span></h2><p>Da recolha e validação dos dados ao dashboard final e à conversa com quem decide. Uso a ferramenta que serve o problema, não o contrário.</p><a class="tl" href="#sobre">Ver percurso ↗</a></div>
+  <div class="tkg"><div class="tk"><h3><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>Dados e análise</h3><div class="tkc"><span>Wyscout</span><span>Hudl StatsBomb</span><span>Python</span><span>Limpeza e validação de dados</span><span>Análise exploratória</span><span>Machine learning e clustering</span></div></div><div class="tk"><h3><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-4M11 16V8M15 16v-6M19 16V5"/></svg>BI e visualização</h3><div class="tkc"><span>Power BI</span><span>Dashboards web</span><span>Visualização de dados</span><span>Modelação de dados</span><span>KPIs e reporting</span></div></div><div class="tk"><h3><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h8"/></svg>Excel e negócio</h3><div class="tkc"><span>Excel avançado</span><span>Google Sheets</span><span>Modelos financeiros</span><span>Automação de relatórios</span><span>Orçamentos e planeamento</span><span>Apresentações a investidores</span></div></div><div class="tk"><h3><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-4 10.5V17h8v-3.5A6 6 0 0 0 12 3z"/><path d="M9 21h6"/></svg>IA e forma de trabalhar</h3><div class="tkc"><span>Análise assistida por IA</span><span>Apps com Firebase</span><span>Notion</span><span>Comunicação com direção e equipa técnica</span><span>Resolução de problemas</span><span>RGPD</span></div></div></div>
 </div></section>
 
 <section class="sec skills" id="servicos"><div class="wrap">
