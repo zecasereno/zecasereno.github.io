@@ -16,7 +16,7 @@
 :root{color-scheme:dark;--bg:#061a20;--bg2:#0a2129;--panel:#0e2b35;--panel2:#133641;--line:#204551;--ink:#edf8fc;--mute:#98b9c4;--soft:#6d929e;--g1:#ffb86b;--g2:#ff8a3d;--g3:#4fd1e8;--mint:#4fd1e8}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:transparent;color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:Unbounded,Inter,sans-serif;font-weight:700;margin:0;letter-spacing:-.02em;text-wrap:balance}
 p{margin:0}
 a{color:inherit;text-decoration:none}
@@ -259,7 +259,7 @@ dialog .x{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var
 .side{display:grid;gap:14px;border-left:1px solid var(--line);padding-left:24px;align-content:start}
 .side b{display:block;font-size:14px}
 .side small{color:var(--soft);font-size:13px}
-.ct{text-align:center;background:radial-gradient(ellipse at 50% 120%,#257e9b,#0a2a35 70%)}
+.ct{text-align:center;background:radial-gradient(ellipse at 50% 120%,#257e9bd9,#0a2a35b3 70%)}
 .ct .eb{justify-content:center}
 .ct h2{font-size:clamp(36px,5vw,58px);line-height:1.1}
 .ct p{color:#b6d5e0;max-width:540px;margin:18px auto 28px}
@@ -379,9 +379,25 @@ footer a{color:var(--g2);font-weight:700}
 .toast{position:fixed;left:50%;bottom:28px;translate:-50% 20px;opacity:0;pointer-events:none;background:#0f2e38;border:1px solid #22c55e66;color:#e8f6fa;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:700;box-shadow:0 18px 40px #0008;transition:opacity .25s,translate .25s;z-index:50}
 .toast.on{opacity:1;translate:-50% 0}
 .toast b{color:#22c55e}
+
+/* fundo animado */
+html{background:var(--bg)}
+#fx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#fx .gl{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(80px);opacity:.16}
+#fx .g1{background:#1f6d82;left:-15vmax;top:-10vmax}
+#fx .g2{background:#ff8a3d;right:-25vmax;bottom:-30vmax;opacity:.07}
+#fx canvas{position:absolute;inset:0;width:100%;height:100%}
+@media (prefers-reduced-motion:no-preference){
+@keyframes gpan{to{transform:translate(64px,64px)}}
+#fx .g1{animation:gdrift 28s ease-in-out infinite alternate}
+#fx .g2{animation:gdrift 34s ease-in-out infinite alternate-reverse}
+@keyframes gdrift{to{transform:translate(12vmax,8vmax)}}
+}
 </style>
 </head>
 <body>
+<div id="fx" aria-hidden="true"><div class="gl g1"></div><div class="gl g2"></div><canvas id="fxc"></canvas></div>
+
 <header><div class="wrap">
   <a class="brand" href="#topo"><span class="mark">J<span>S</span></span><span>José Sereno<small>Analista de Dados · Business Development Specialist</small></span></a>
   <nav><a href="#trabalho">Projetos</a><a href="#ferramentas">Ferramentas IA</a><a href="#competencias">Competências</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a><a class="navcta" href="#contacto">Vamos falar</a></nav>
@@ -655,6 +671,24 @@ document.querySelectorAll('.cp').forEach(el=>el.addEventListener('click',e=>{con
  const ok=()=>{show('<b>✓</b> Email copiado: '+v);const c=el.querySelector('.ci');if(c){c.textContent='Copiado ✓';setTimeout(()=>c.textContent='Copiar',2600)}};
  if(el.tagName==='BUTTON')e.preventDefault();
  if(navigator.clipboard)navigator.clipboard.writeText(v).then(ok,()=>{});}))})();
+</script>
+
+<script>
+(()=>{const c=document.getElementById('fxc');if(!c)return;const x=c.getContext('2d');const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,D,P=[],mx=-1e4,my=-1e4,run=true;
+const init=()=>{D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);
+ const n=Math.round(Math.min(110,W*H/16000));P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:.5+Math.random()*1.4,vx:(Math.random()-.5)*.12,vy:-.05-Math.random()*.15,t:Math.random()*6.28,s:.008+Math.random()*.02,o:Math.random()<.18}))};
+const draw=()=>{x.clearRect(0,0,W,H);
+ for(const p of P){if(!rm){p.x+=p.vx;p.y+=p.vy;p.t+=p.s;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}if(p.x<-5)p.x=W+5;if(p.x>W+5)p.x=-5}
+  const a=.25+.45*(.5+.5*Math.sin(p.t));x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fillStyle=p.o?`rgba(255,138,61,${a})`:`rgba(150,215,232,${a})`;x.fill()}
+ const near=P.filter(p=>Math.hypot(p.x-mx,p.y-my)<160);
+ for(let i=0;i<near.length;i++)for(let j=i+1;j<near.length;j++){const a=near[i],b=near[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<120){x.strokeStyle=`rgba(150,215,232,${.18*(1-d/120)})`;x.lineWidth=.7;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+};
+const loop=()=>{if(run){draw()}requestAnimationFrame(loop)};
+init();addEventListener('resize',init);
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
+document.addEventListener('visibilitychange',()=>run=!document.hidden);
+if(rm){draw();addEventListener('resize',draw)}else loop()})();
 </script>
 </body>
 </html>
