@@ -393,6 +393,12 @@ html{background:var(--bg)}
 #fx .g2{animation:gdrift 34s ease-in-out infinite alternate-reverse}
 @keyframes gdrift{to{transform:translate(12vmax,8vmax)}}
 }
+
+/* oportunidades: contorno online */
+.oc{position:relative;border:1.5px solid #22c55e99!important;box-shadow:0 0 0 6px #22c55e14,0 0 40px -6px #22c55e55}
+.oc::after{content:"";position:absolute;inset:-1.5px;border-radius:inherit;pointer-events:none;border:1.5px solid #4ade80}
+@media (prefers-reduced-motion:no-preference){.oc::after{animation:ocp 3.2s ease-out infinite}
+@keyframes ocp{0%{opacity:.9;box-shadow:0 0 0 0 #22c55e66}100%{opacity:0;box-shadow:0 0 0 16px #22c55e00}}}
 </style>
 </head>
 <body>
