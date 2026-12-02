@@ -341,6 +341,31 @@ footer a{color:var(--g2);font-weight:700}
 .ac:hover .g4 span{animation:tile .7s both;animation-delay:calc(500ms + var(--i)*150ms)}
 @keyframes tile{40%{border-color:var(--g2);background:#ff8a3d1f;color:var(--ink)}}
 }
+
+/* hover competencias + servicos */
+.tk,.skc{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+.tk::before,.skc::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),#ff8a3d1f,transparent 60%)}
+.tk>*,.skc>*{position:relative}
+.tk:hover,.skc:hover{transform:translateY(-5px);border-color:#ff8a3d66;box-shadow:0 22px 44px -20px #ff8a3d55}
+.tk:hover::before,.skc:hover::before{opacity:1}
+.tk h3 svg{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.tk:hover h3 svg{transform:rotate(-12deg) scale(1.2)}
+.tkc span{transition:transform .25s,border-color .25s,background .25s,color .25s}
+.tkc span:hover{transform:translateY(-3px);border-color:var(--g2);background:#ff8a3d22;color:#fff}
+.ic{transition:transform .45s cubic-bezier(.3,1.6,.5,1),background .3s}
+.ic svg{transition:color .3s}
+.skc:hover .ic{transform:scale(1.12) rotate(-8deg);background:currentColor!important}
+.skc:hover .ic svg{color:#0b1a20}
+.skc .go{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;font-weight:700;color:var(--g2);text-decoration:none;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.skc .go i{font-style:normal;transition:transform .3s}
+.skc:hover .go{opacity:1;transform:none}
+.skc .go:hover i{transform:translateX(4px)}
+@media (hover:none){.skc .go{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+.tk:hover .tkc span{animation:wave .6s both;animation-delay:calc(var(--i)*60ms)}
+@keyframes wave{40%{transform:translateY(-4px);border-color:var(--g2);background:#ff8a3d1f}}
+}
+@media (prefers-reduced-motion:reduce){.tk,.skc,.ic,.tk h3 svg,.tkc span{transition:none}.tk:hover,.skc:hover,.tk:hover h3 svg,.skc:hover .ic{transform:none}}
 </style>
 </head>
 <body>
@@ -601,6 +626,12 @@ S.querySelectorAll('.ac').forEach(c=>c.addEventListener('mouseenter',()=>{
  const r=c.querySelector('.ph2 .r b');if(r)cnt(r,7.8,1,'',0);
  c.querySelectorAll('.rank2 .num').forEach((b,i)=>{b._n=b._n||parseInt(b.textContent);cnt(b,b._n,0,'%',700+i*120)});
 }))})();
+</script>
+
+<script>
+(()=>{document.querySelectorAll('.tkc').forEach(c=>[...c.children].forEach((e,i)=>e.style.setProperty('--i',i)));
+document.querySelectorAll('.tk,.skc').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+document.querySelectorAll('.skc').forEach(c=>{const a=document.createElement('a');a.className='go';a.href='#contacto';a.innerHTML='Pedir proposta <i>→</i>';c.appendChild(a)})})();
 </script>
 </body>
 </html>
