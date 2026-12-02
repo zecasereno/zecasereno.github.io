@@ -269,6 +269,23 @@ footer{padding:24px max(5vw,18px);display:flex;justify-content:space-between;ali
 footer a{color:var(--g2);font-weight:700}
 @media(max-width:900px){.hero,.sk{grid-template-columns:minmax(0,1fr)}.ab{grid-template-columns:minmax(0,1fr)}.side{border-left:0;border-top:1px solid var(--line);padding:18px 0 0;grid-template-columns:repeat(auto-fit,minmax(10em,1fr))}.win{transform:none}}
 @media(max-width:560px){.skg{grid-template-columns:minmax(0,1fr)}.c1{left:0}.c2{right:0}nav{font-size:14px;gap:4px 16px}}
+
+/* hover: resumo + stats */
+.sum{position:relative;overflow:hidden;transition:border-color .35s,box-shadow .35s}
+.sum::before,.st::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),#ff8a3d26,transparent 60%)}
+.sum:hover{border-color:#ff8a3d55;box-shadow:0 18px 50px -20px #ff8a3d40}
+.sum:hover::before,.st:hover::before{opacity:1}
+.sum>*{position:relative}
+.sum .pill{transition:transform .25s,border-color .25s,color .25s,background .25s}
+.sum .pill:hover{transform:translateY(-3px);border-color:var(--g2);color:var(--ink);background:#ff8a3d1a}
+.st{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+.st>*{position:relative}
+.st:hover{transform:translateY(-6px);border-color:#ff8a3d66;box-shadow:0 22px 44px -18px #ff8a3d55}
+.sti{transition:transform .45s cubic-bezier(.3,1.6,.5,1),background .3s,color .3s}
+.st:hover .sti{transform:scale(1.15) rotate(-8deg);background:linear-gradient(135deg,var(--g1,#4fd1e8),var(--g2));color:#0b1a20}
+.st b{transition:transform .35s;transform-origin:left center}
+.st:hover b{transform:scale(1.06)}
+@media (prefers-reduced-motion:reduce){.st,.sti,.st b,.sum .pill{transition:none}.st:hover,.st:hover .sti,.st:hover b,.sum .pill:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -284,7 +301,7 @@ footer a{color:var(--g2);font-weight:700}
     <h1>Dados que viram<br><span class="grad">melhores decisões.</span></h1>
     <p class="d">Sou <b>José Sereno Fonseca</b>, Analista de Dados e Business Development Specialist, com mestrado em Big Data Aplicado ao Futebol. Ajudo <b>clubes</b> a recrutar melhor e a ler o próprio rendimento, <b>empresas</b> a acompanhar vendas, margens e tesouraria, e <b>jogadores</b> a acompanhar a condição física e o rendimento ao longo da época. Entrego dashboards, análises em Excel, modelos financeiros e apps que a equipa usa todas as semanas.</p>
     <div class="row"><a class="btn pri" href="#trabalho">Ver os projetos</a><a class="btn" href="https://github.com/zecasereno">Perfil GitHub</a><a class="btn" href="#servicos">Serviços</a></div>
-    <div class="row" style="margin-top:26px;gap:8px"><span class="pill">Clubes de futebol</span><span class="pill">Empresas e PME</span><span class="pill">Jogadores</span><span class="pill">Power BI · Excel · Web</span></div>
+    <div class="row" style="margin-top:26px;gap:8px"><span class="pill">Clubes de futebol</span><span class="pill">Empresas</span><span class="pill">Jogadores</span><span class="pill">Power BI · Excel · Web</span></div>
   </div>
   <div class="vis"><div class="orb" aria-hidden="true"></div>
     <div class="win">
@@ -496,6 +513,16 @@ if(!reduce){
   const mets=document.querySelectorAll('.met .track i');setInterval(()=>mets.forEach(m=>{m.style.width=(45+Math.random()*45)+'%'}),2600);
 }
 }
+</script>
+
+<script>
+(()=>{const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('.sum,.st').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+if(rm)return;
+document.querySelectorAll('.st b').forEach(b=>{const t=b.textContent,m=t.match(/^(\d[\d\s]*\d|\d)(.*)$/);if(!m)return;const n=parseInt(m[1].replace(/\s/g,'')),suf=m[2];let run=0;
+const fmt=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+suf;
+b.closest('.st').addEventListener('mouseenter',()=>{const id=++run,t0=performance.now(),d=n>100?900:600;
+const step=now=>{if(id!==run)return;const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);b.textContent=fmt(Math.round(n*e));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})})})();
 </script>
 </body>
 </html>
