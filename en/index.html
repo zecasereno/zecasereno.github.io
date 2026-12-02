@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>José Sereno · Data Analyst</title>
+<link rel="alternate" hreflang="pt" href="https://zecasereno.github.io/">
+<link rel="alternate" hreflang="en" href="https://zecasereno.github.io/en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE confident personal portfolio, dark analytics look as the person asked
+   IDEA an analyst's night-mode dashboard: glowing navy, gradient headlines, floating insight chips
+   PICTURE a tilted "Match insights" dashboard window with KPIs, a trend line and two floating chips
+   COLOUR fixed night palette: navy #061a20, panels #0e2b35, ink #edf8fc, gradient lilac #ffb86b to sky #ff8a3d, mint dot
+   TYPE Unbounded 800 display + DM Sans text
+   LAYOUT laptop: copy left, dashboard right, then strip, summary, work grid, tools, services, about, contact; phone: stacked */
+:root{color-scheme:dark;--bg:#061a20;--bg2:#0a2129;--panel:#0e2b35;--panel2:#133641;--line:#204551;--ink:#edf8fc;--mute:#98b9c4;--soft:#6d929e;--g1:#ffb86b;--g2:#ff8a3d;--g3:#4fd1e8;--mint:#4fd1e8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:transparent;color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Unbounded,Inter,sans-serif;font-weight:700;margin:0;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+.grad{background:linear-gradient(100deg,var(--g1),var(--g2) 60%,var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec{padding:clamp(64px,8vw,104px) max(7vw,18px)}
+.wrap{max-width:1720px;margin:0 auto}
+.eb{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:16px}
+.dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px #22c55e30,0 0 10px #22c55e99;flex:none}
+@media(prefers-reduced-motion:no-preference){.dot{animation:dp 2s ease-in-out infinite}@keyframes dp{50%{box-shadow:0 0 0 7px #22c55e14,0 0 14px #22c55ecc}}}
+header{position:sticky;top:0;z-index:20;background:#061a20e6;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:12px max(5vw,18px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;font:800 16px Unbounded,sans-serif}
+.mark{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:13px;background:var(--panel2);border:1px solid var(--line);font:800 15px Unbounded,sans-serif}
+.mark span{color:var(--g2)}
+.brand small{display:block;font:500 13px Inter,sans-serif;color:var(--soft)}
+nav{display:flex;align-items:center;gap:4px 26px;flex-wrap:wrap;font-size:15px;font-weight:500;color:var(--mute)}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.navcta{background:linear-gradient(100deg,var(--g2),var(--g3));color:#051c23;padding:10px 16px;border-radius:12px;font-weight:700}
+nav .navcta:hover{color:#051c23}
+.btn{min-height:48px;padding:0 20px;border-radius:13px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;border:1px solid var(--line);background:var(--panel);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.f:focus-visible,nav a:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
+.btn.pri{background:linear-gradient(100deg,var(--g3),var(--g1));border:0;color:#071e25}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.pill{font-size:13px;font-weight:600;padding:6px 12px;border-radius:9px;background:var(--panel);border:1px solid var(--line);color:var(--mute)}
+.hero{padding-left:max(7vw,18px,calc((100% - 1720px)/2));padding-right:max(7vw,18px,calc((100% - 1720px)/2));display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;background:radial-gradient(ellipse at 78% 35%,#184c5d 0,#092832 40%,transparent 70%),radial-gradient(circle at 10% 10%,#113e4d 0,transparent 35%)}
+.who{display:flex;align-items:center;gap:26px;margin-bottom:28px}
+.av{position:relative;width:104px;height:104px;border-radius:50%;padding:4px;background:linear-gradient(135deg,#22c55e,#86efac 50%,#4ade80);flex:none;box-shadow:0 0 0 10px #22c55e14,0 0 0 22px #22c55e0a,0 10px 40px #22c55e55}
+.av::before,.av::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid #4ade8099;pointer-events:none}
+.av::after{inset:-16px;border-color:#22c55e66}
+.av .on{position:absolute;z-index:2;right:6px;bottom:6px;width:20px;height:20px;border-radius:50%;background:#22c55e;border:3px solid var(--bg)}
+.av img{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:3px solid #0a2129}
+@media(prefers-reduced-motion:no-preference){.av::before,.av::after{animation:orb 3.2s ease-out infinite}.av::after{animation-delay:1.6s}@keyframes orb{0%{transform:scale(.92);opacity:0}30%{opacity:1}100%{transform:scale(1.18);opacity:0}}}
+.av div{width:100%;height:100%;border-radius:50%;background:var(--panel2);display:grid;place-items:center;font:800 30px Unbounded,sans-serif}
+.who b{display:block;font:700 18px Unbounded,sans-serif}
+.who small{color:var(--mute);font-size:14px}
+.hero h1{font-size:clamp(34px,4.3vw,60px);line-height:1.08;margin-bottom:24px}
+.hero p.d{color:var(--mute);font-size:17px;max-width:700px;margin-bottom:28px}
+.hero p.d b{color:var(--ink)}
+.vis{position:relative;padding:28px 12px}
+.win{background:linear-gradient(160deg,#10313c,#0a2832);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 90px #0009;overflow:hidden;transform:perspective(1200px) rotateY(-5deg) rotateX(2deg)}
+.wtop{height:46px;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid var(--line);font-size:13px;font-weight:700;color:var(--soft)}
+.wtop i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px}
+.win .in{padding:20px;display:grid;gap:12px}
+.wt{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.wt h3{font-size:18px}
+.live{font-size:13px;font-weight:700;color:var(--mint);background:#4fd1e818;border-radius:8px;padding:5px 9px;white-space:nowrap}
+.m2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.met{border:1px solid var(--line);border-radius:12px;padding:12px}
+.met span{font-size:13px;color:var(--soft)}
+.met b{display:block;font:800 24px Unbounded,sans-serif}
+.met b small{font-size:13px;color:var(--soft)}
+.track{height:5px;border-radius:5px;background:#1c3f4a;margin-top:8px;overflow:hidden}
+.track i{display:block;height:100%;background:linear-gradient(90deg,var(--g2),var(--g3))}
+.chart{border:1px solid var(--line);border-radius:12px;padding:12px}
+.chart b{font-size:14px}
+.chart small{display:block;font-size:13px;color:var(--soft)}
+.fig{position:relative;height:110px;margin-top:6px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.wb{display:flex;align-items:center;gap:14px}
+.donut{width:56px;height:56px;border-radius:50%;background:conic-gradient(var(--g2) 0 46%,var(--g1) 46% 72%,var(--g3) 72% 88%,#1c3f4a 0);display:grid;place-items:center;flex:none}
+.donut::before{content:"";width:40px;height:40px;border-radius:50%;background:#0d2c37}
+.wb b{display:block;font-size:14px}
+.wb span{font-size:13px;color:var(--soft)}
+.chip{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;background:#f4f7ff;color:#12343f;border-radius:13px;box-shadow:0 14px 35px #0007;font-size:14px}
+.chip i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:800}
+.chip b{display:block;font-size:14px}
+.chip small{color:#64838e;font-size:13px}
+.c1{top:6px;left:-8px}.c2{bottom:0;right:-4px}
+@media(prefers-reduced-motion:no-preference){.chip{animation:fl 5s ease-in-out infinite}.c2{animation-delay:-2.5s}@keyframes fl{50%{transform:translateY(-8px)}}}
+.strip span{display:inline-flex;align-items:center;gap:9px}
+.strip svg{color:var(--g2);flex:none}
+.strip{display:flex;justify-content:center;flex-wrap:wrap;gap:12px clamp(24px,5vw,70px);padding:22px 20px;border-block:1px solid var(--line);font-size:14px;font-weight:700;color:var(--soft);background:var(--bg2)}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap;margin-bottom:36px}
+.hd h2{font-size:clamp(32px,4vw,50px);line-height:1.12}
+.hd>p{max-width:380px;color:var(--mute);font-size:15px}
+.sum{background:linear-gradient(160deg,#153f4d,#0f2e38);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,36px);color:var(--mute);font-size:17px;display:grid;gap:14px}
+.sum b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:16px}
+.st{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--bg2)}
+.sti{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#ff8a3d1f;color:var(--g2);margin-bottom:14px}
+.st b{display:block;white-space:nowrap;font:800 28px Unbounded,sans-serif;letter-spacing:-.02em}
+.st h3{font-size:16px;margin:8px 0 4px;letter-spacing:0}
+.st p{font-size:14px;color:var(--mute)}
+.tool{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.f{min-height:44px;padding:0 16px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--mute);font:600 14px Inter,sans-serif;cursor:pointer}
+.f[aria-pressed=true]{background:var(--ink);color:#0a2129;border-color:var(--ink)}
+.f span{margin-left:6px;opacity:.6}
+.srch{min-height:44px;width:min(100%,260px);border-radius:11px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:16px Inter,sans-serif;padding:0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:24px}
+.card{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg2);display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-5px);border-color:#376a7b}
+.card[hidden]{display:none}
+.art{height:220px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;position:relative;overflow:hidden}
+.art::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:#ffffff0d}
+.art>*{position:relative;z-index:1}
+.al{font-size:13px;font-weight:700;opacity:.8}
+.aft{display:flex;justify-content:space-between;gap:8px;font-size:13px;opacity:.7}
+.big{font:800 24px/1.15 Unbounded,sans-serif}
+.bars{display:flex;align-items:flex-end;gap:6px;height:46px}
+.bars i{flex:1;border-radius:4px 4px 0 0;background:#ffffffc0}
+.sheet{background:#ffffffee;color:#24433b;border-radius:9px;overflow:hidden;font-size:13px}
+.sheet div{display:grid;grid-template-columns:2.6em minmax(0,1fr) 2.6em;gap:6px;padding:4px 9px;border-bottom:1px solid #d9eae5}
+.sheet div:first-child{font-weight:700;background:#dff3ec}
+.cnt{display:flex;gap:8px}
+.cnt span{flex:1;background:#ffffff1c;border:1px solid #ffffff26;border-radius:10px;padding:8px}
+.cnt b{display:block;font:800 22px Unbounded,sans-serif}
+.heat{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.heat i{height:11px;border-radius:2px}
+.orgv{display:grid;gap:8px;justify-items:center}
+.orgv div{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.orgv span{background:#ffffff1f;border:1px solid #ffffff38;border-radius:8px;padding:4px 9px;font-size:13px}
+.orgv .t{background:#fff;color:#3b2a70;font-weight:700}
+.cb{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ty{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--soft)}
+.badge{background:#ff8a3d1f;color:var(--g2);border-radius:6px;padding:3px 8px;font-size:13px}
+.cb h3{font-size:18px;line-height:1.35;letter-spacing:-.01em}
+.cb p{font-size:15px;color:var(--mute)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;padding:4px 9px;border-radius:7px;background:#fff;color:#2a4c57;font-weight:600}
+.lk{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;font-size:14px;font-weight:700;color:var(--g3)}
+.lk{background:none;border:0;border-top:1px solid var(--line);font-family:inherit;cursor:pointer;width:100%;text-align:left;min-height:44px}
+.lk:hover{color:#fff}
+.play{position:absolute;right:16px;bottom:16px;z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:#ffffffee;color:#0a2129;font-size:16px;cursor:pointer;box-shadow:0 8px 24px #0006;transition:transform .2s}
+.play:hover{transform:scale(1.08)}
+.aiv .play{top:16px;bottom:auto}
+dialog{border:1px solid var(--line);border-radius:18px;background:#0a2129;color:var(--ink);padding:0;width:min(960px,94vw);max-height:92vh}
+dialog::backdrop{background:#030712cc;backdrop-filter:blur(4px)}
+dialog .dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+dialog .dh b{font:700 16px Unbounded,sans-serif}
+dialog .dh small{display:block;color:var(--soft);font-size:13px}
+dialog video{display:block;width:100%;height:auto;background:#000}
+dialog .x{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:18px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:14px;background:var(--panel);border:1px solid var(--line);margin-bottom:18px}
+.seg button{min-height:44px;padding:0 22px;border:0;border-radius:10px;background:none;color:var(--mute);font:700 15px Unbounded,sans-serif;cursor:pointer}
+.seg button[aria-selected=true]{background:linear-gradient(100deg,var(--g2),var(--g3));color:#051c23}
+.seg button:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
+@media(max-width:600px){.seg{display:flex;max-width:100%}.seg button{flex:1;padding:0 8px;font-size:12px}}
+.sgh{font-size:20px;margin:8px 0 14px;color:var(--mute);letter-spacing:0}
+.skg4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-bottom:22px}
+.badge.ex{background:#ffc98a22;color:#ffc98a}
+.rows2{display:grid;gap:4px}.rows2 div{height:8px;border-radius:4px;background:#ffffff1a;overflow:hidden}.rows2 i{display:block;height:100%;border-radius:4px}
+.tkw{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:48px;align-items:center}
+.tkw h2{font-size:clamp(30px,3.6vw,46px);line-height:1.12}
+.tkw p{color:var(--mute);margin:18px 0;max-width:460px}
+.tl{color:var(--g2);font-weight:700;font-size:15px}
+.tkg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tk{border:1px solid var(--line);border-radius:18px;padding:22px;background:linear-gradient(160deg,#0f2f3a,#0a2129)}
+.tk h3{display:flex;align-items:center;gap:10px;font-size:20px;letter-spacing:-.01em;margin-bottom:14px}
+.tk h3 svg{color:var(--g2);flex:none}
+.tkc{display:flex;flex-wrap:wrap;gap:8px}
+.tkc span{font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--panel2);border:1px solid #275666;color:#cde7f0}
+@media(max-width:900px){.tkw{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tkg{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.win{animation:wfl 7s ease-in-out infinite}@keyframes wfl{0%,100%{transform:perspective(1200px) rotateY(-6deg) rotateX(3deg) translateY(0)}50%{transform:perspective(1200px) rotateY(-2deg) rotateX(1deg) translateY(-12px)}}.orb{animation:od 12s ease-in-out infinite}@keyframes od{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,30px)}}.pulse{animation:pu 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pu{0%{transform:scale(.6);opacity:.5}100%{transform:scale(1.8);opacity:0}}}
+.orb{position:absolute;left:-40px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--ink) 55%,transparent),transparent 65%);filter:blur(30px);opacity:.35;pointer-events:none;z-index:0}
+.vis>.win,.vis>.chip{position:relative;z-index:1}.vis>.chip{position:absolute;z-index:2}
+.track i{transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.ai2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:24px}
+.ac{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--bg2);display:flex;flex-direction:column}
+.av2{position:relative;height:300px;overflow:hidden;padding:26px 30px 0;background:radial-gradient(ellipse at 85% 10%,color-mix(in srgb,var(--g2) 22%,transparent),transparent 55%),radial-gradient(ellipse at 0% 100%,color-mix(in srgb,var(--g3) 18%,transparent),transparent 55%),var(--panel)}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:34px 34px;opacity:.35;mask-image:linear-gradient(#000,transparent)}
+.mw{position:relative;max-width:560px;margin:0 auto;border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;background:var(--bg2);padding:0 16px 16px;display:grid;gap:8px}
+.mt{display:flex;align-items:center;gap:10px;height:42px;border-bottom:1px solid var(--line);font-size:13px;font-weight:700;color:var(--soft);text-transform:none}
+.mt .tg{margin-left:auto;font-size:12px;padding:3px 8px;border-radius:6px;background:color-mix(in srgb,var(--g2) 18%,transparent);color:var(--g2)}
+.dots{display:flex;gap:5px}.dots i{width:8px;height:8px;border-radius:50%;background:#f0a2a4}.dots i:nth-child(2){background:#eecb83}.dots i:nth-child(3){background:#83d4b2}
+.mh{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--g3);margin-top:4px}
+.ps2{display:grid;grid-template-columns:auto auto 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--mute)}
+.ps2 b{display:block;color:var(--ink);font-size:13px}.ps2 small{font-size:12px;color:var(--soft)}
+.pn{font:700 12px Inter,sans-serif;color:var(--soft)}.ok{color:var(--g3)}
+.rank2{display:grid;gap:6px;padding:4px 2px 0}.rank2 div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:13px}
+.rank2 .b{height:7px;border-radius:5px;background:var(--line);overflow:hidden}.rank2 .b i{display:block;height:100%;background:linear-gradient(90deg,var(--g2),var(--g1))}
+.live2{width:8px;height:8px;border-radius:50%;background:var(--g3);box-shadow:0 0 0 4px color-mix(in srgb,var(--g3) 25%,transparent)}
+.ph2{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;padding:6px 4px}
+.ph2 .r{width:86px;height:86px;border-radius:50%;background:conic-gradient(var(--g3) 0 78%,var(--line) 0);display:grid;place-items:center}
+.ph2 .r b{width:68px;height:68px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font:700 22px Unbounded,sans-serif}
+.ph2 small{font-size:12px;color:var(--soft)}
+.ph2 .mini{display:flex;align-items:flex-end;gap:4px;height:46px;margin:4px 0}.ph2 .mini i{flex:1;border-radius:3px;background:var(--g2)}.ph2 .mini i.h{background:#ff7a90}
+.g4{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g4 span{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--mute)}.g4 svg{color:var(--g2)}
+.fchip{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:12px;background:var(--panel2);border:1px solid #2a3a63;font-size:13px;font-weight:600;color:var(--ink);box-shadow:0 10px 30px #0006}
+.fchip svg{color:var(--g3)}.fchip.f1{top:18px;right:18px}.fchip.f2{bottom:62px;left:14px}
+@media(prefers-reduced-motion:no-preference){.fchip{animation:fl 6s ease-in-out infinite}.fchip.f2{animation-delay:-3s}}
+.av2 .play{top:auto;bottom:16px;right:18px}
+.ab2{padding:26px 30px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--soft)}
+.pill2{padding:4px 10px;border-radius:999px;border:1px solid #2a3a63;background:var(--panel2);color:var(--g2);font-size:12px}
+.ab2 h3{font-size:clamp(20px,1.8vw,26px);line-height:1.2}
+.ab2 p{color:var(--mute)}
+.tg1,.tg2{display:flex;flex-wrap:wrap;gap:8px}
+.tg1 span{font-size:13px;padding:6px 12px;border-radius:9px;border:1px solid #2a3a63;background:var(--panel);color:#cfd9ee}
+.tg2 span{font-size:13px;padding:5px 11px;border-radius:9px;border:1px solid color-mix(in srgb,var(--g3) 35%,transparent);background:color-mix(in srgb,var(--g3) 10%,transparent);color:var(--g3)}
+.lk2{display:flex;gap:24px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.lk2 button,.lk2 a{background:none;border:0;padding:8px 0;min-height:44px;font:700 14px Inter,sans-serif;color:var(--g3);cursor:pointer}
+.lk2 a{color:var(--g2)}
+.cbt .btn{gap:10px;padding:0 24px;min-height:52px}
+.btn.wh{background:#fff;color:#0b1428;border-color:#fff;box-shadow:0 12px 30px #ffffff22}
+
+.oc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 48px;align-items:center;border:1px solid var(--line);border-radius:28px;padding:clamp(28px,4vw,52px);background:radial-gradient(ellipse at 70% 0%,color-mix(in srgb,var(--g2) 18%,transparent),transparent 55%),radial-gradient(ellipse at 20% 100%,color-mix(in srgb,var(--g3) 14%,transparent),transparent 55%),var(--bg2)}
+.oc h2{font-size:clamp(28px,3.2vw,42px);line-height:1.12}
+.oc p{color:var(--mute);margin-top:16px;max-width:640px}
+.ob{display:grid;gap:12px;min-width:220px}.ob .btn{justify-content:center;gap:10px;min-height:52px}
+@media(max-width:800px){.oc{grid-template-columns:minmax(0,1fr)}}
+.none{padding:30px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:16px}
+.ai{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px}
+.aic{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--bg2)}
+.aiv{padding:24px;background:radial-gradient(ellipse at 80% 0,#275f71,#0f2f3a 70%);min-height:280px;display:flex;align-items:center}
+.pipe{width:100%;border:1px solid var(--line);border-radius:16px;background:#092832;padding:16px;display:grid;gap:10px}
+.pipe .stp{border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;font-size:14px}
+.pipe .stp b{display:block;font-size:14px}
+.pipe .stp small{color:var(--soft);font-size:13px}
+.pipe .n{width:30px;height:30px;border-radius:9px;background:var(--panel2);display:grid;place-items:center;font-weight:800;color:var(--g2);flex:none}
+.rank{display:grid;gap:7px}
+.rank div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:13px}
+.rank .b{height:8px;border-radius:5px;background:#1c3f4a;overflow:hidden}
+.rank .b i{display:block;height:100%;background:linear-gradient(90deg,var(--g2),var(--g1))}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.ph{margin:0 auto;width:190px;border:2px solid #376a7b;border-radius:26px;padding:14px;background:#092832;display:grid;gap:10px}
+.ph .r{width:84px;height:84px;margin:0 auto;border-radius:50%;background:conic-gradient(var(--g3) 0 78%,#1c3f4a 0);display:grid;place-items:center}
+.ph .r b{width:66px;height:66px;border-radius:50%;background:#092832;display:grid;place-items:center;font:800 22px Unbounded,sans-serif}
+.ph .mini{display:flex;align-items:flex-end;gap:4px;height:44px}
+.ph .mini i{flex:1;border-radius:3px;background:var(--g2)}
+.ph .mini i.h{background:#ff7a90}
+.ph span{font-size:13px;color:var(--soft);text-align:center}
+.aib{padding:24px;display:grid;gap:10px}
+.aib h3{font-size:24px}
+.aib p{color:var(--mute)}
+.skills{background:var(--bg2);border-block:1px solid var(--line)}
+.sk{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:center}
+.sk h2{font-size:clamp(30px,3.6vw,44px);line-height:1.15}
+.sk>div>p{color:var(--mute);margin:18px 0}
+.skg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.skc{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:800 15px Unbounded,sans-serif;margin-bottom:12px}
+.skc h3{font-size:17px;letter-spacing:-.01em;margin-bottom:6px}
+.skc p{font-size:14px;color:var(--mute)}
+.ab{display:grid;grid-template-columns:80px minmax(0,1fr) 260px;gap:30px;border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,40px);background:linear-gradient(160deg,#0f2f3a,#0a2129)}
+.ab .mark{width:72px;height:72px;border-radius:22px;font-size:22px}
+.ab h2{font-size:28px;margin-bottom:14px}
+.ab p{color:var(--mute);margin-bottom:12px}
+.side{display:grid;gap:14px;border-left:1px solid var(--line);padding-left:24px;align-content:start}
+.side b{display:block;font-size:14px}
+.side small{color:var(--soft);font-size:13px}
+.ct{text-align:center;background:radial-gradient(ellipse at 50% 120%,#257e9bd9,#0a2a35b3 70%)}
+.ct .eb{justify-content:center}
+.ct h2{font-size:clamp(36px,5vw,58px);line-height:1.1}
+.ct p{color:#b6d5e0;max-width:540px;margin:18px auto 28px}
+.ct .row{justify-content:center}
+.ct small{display:block;color:#9dc1cd;font-size:13px;margin-top:22px}
+footer{padding:24px max(5vw,18px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--soft)}
+footer a{color:var(--g2);font-weight:700}
+@media(max-width:900px){.hero,.sk{grid-template-columns:minmax(0,1fr)}.ab{grid-template-columns:minmax(0,1fr)}.side{border-left:0;border-top:1px solid var(--line);padding:18px 0 0;grid-template-columns:repeat(auto-fit,minmax(10em,1fr))}.win{transform:none}}
+@media(max-width:560px){.skg{grid-template-columns:minmax(0,1fr)}.c1{left:0}.c2{right:0}nav{font-size:14px;gap:4px 16px}}
+
+/* hover: resumo + stats */
+.sum{position:relative;overflow:hidden;transition:border-color .35s,box-shadow .35s}
+.sum::before,.st::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),#ff8a3d26,transparent 60%)}
+.sum:hover{border-color:#ff8a3d55;box-shadow:0 18px 50px -20px #ff8a3d40}
+.sum:hover::before,.st:hover::before{opacity:1}
+.sum>*{position:relative}
+.sum .pill{transition:transform .25s,border-color .25s,color .25s,background .25s}
+.sum .pill:hover{transform:translateY(-3px);border-color:var(--g2);color:var(--ink);background:#ff8a3d1a}
+.st{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+.st>*{position:relative}
+.st:hover{transform:translateY(-6px);border-color:#ff8a3d66;box-shadow:0 22px 44px -18px #ff8a3d55}
+.sti{transition:transform .45s cubic-bezier(.3,1.6,.5,1),background .3s,color .3s}
+.st:hover .sti{transform:scale(1.15) rotate(-8deg);background:linear-gradient(135deg,var(--g1,#4fd1e8),var(--g2));color:#0b1a20}
+.st b{transition:transform .35s;transform-origin:left center}
+.st:hover b{transform:scale(1.06)}
+@media (prefers-reduced-motion:reduce){.st,.sti,.st b,.sum .pill{transition:none}.st:hover,.st:hover .sti,.st:hover b,.sum .pill:hover{transform:none}}
+/* hover projetos */
+.art .sheet{margin-right:58px}
+.card{position:relative;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+.card:hover{transform:translateY(-6px);border-color:#ff8a3d66;box-shadow:0 24px 50px -22px #ff8a3d66}
+.art::after{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover .art::after{transform:translate(-30px,30px) scale(1.35)}
+.aft span:last-child{display:none}
+.play{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.card:hover .play{transform:scale(1.12);animation:ring 1.4s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 #ffffff80,0 8px 24px #0006}100%{box-shadow:0 0 0 16px #ffffff00,0 8px 24px #0006}}
+@media (prefers-reduced-motion:no-preference){
+.card:hover .bars i{transform-origin:bottom;animation:grow .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*45ms)}
+@keyframes grow{from{transform:scaleY(0)}}
+.card:hover .sheet div{animation:row .5s both;animation-delay:calc(var(--i)*110ms)}
+@keyframes row{0%{transform:translateX(-14px);opacity:0}60%{background:#ff8a3d33}100%{transform:none;opacity:1}}
+.card:hover .heat i{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--r)*1ms)}
+@keyframes pop{0%{transform:scale(0);opacity:0}}
+.card:hover .art svg{animation:wipe 1.1s cubic-bezier(.4,0,.2,1) both}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.card:hover .orgv .t{animation:lit .5s both}
+.card:hover .orgv div span{animation:drop .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(350ms + var(--i)*90ms)}
+@keyframes lit{0%{transform:scale(.8);opacity:0}70%{box-shadow:0 0 0 8px #ffffff30}100%{transform:none;opacity:1}}
+@keyframes drop{from{transform:translateY(-12px);opacity:0}}
+.card:hover .rows2 i{transform-origin:left;animation:grow2 .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*70ms)}
+@keyframes grow2{from{transform:scaleX(0)}}
+.card:hover .big{animation:up .5s both}
+@keyframes up{from{transform:translateY(8px);opacity:.3}}
+}
+
+/* hover ferramentas IA */
+.rank2{margin-right:58px}
+@property --p{syntax:'<percentage>';inherits:false;initial-value:78%}
+.ph2 .r{background:conic-gradient(var(--g3) 0 var(--p),var(--line) 0)}
+.ok3{opacity:0}
+.ac{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+.ac:hover{transform:translateY(-6px);border-color:#ff8a3d66;box-shadow:0 26px 56px -24px #ff8a3d66}
+.mt .tg{display:none}
+.fchip{transition:translate .5s cubic-bezier(.2,.8,.2,1)}
+.ac:hover .fchip.f1{translate:8px -6px}
+.ac:hover .fchip.f2{translate:-8px 6px}
+.ac:hover .play{transform:scale(1.12);animation:ring 1.4s ease-out infinite}
+.ac .mw{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:no-preference){
+.ac:hover .ps2{animation:stp .6s both;animation-delay:calc(var(--i)*220ms)}
+@keyframes stp{40%{border-color:var(--g2);background:#ff8a3d14}100%{border-color:var(--line)}}
+.ac:hover .ok3{animation:okin .4s cubic-bezier(.3,1.6,.5,1) .55s both}
+@keyframes okin{from{opacity:0;transform:scale(0)}to{opacity:1;transform:none}}
+.ac:first-child:hover .mw{transform:translateY(-74px)}
+.ac:hover .rank2 .b i{transform-origin:left;animation:grow2 .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(700ms + var(--i)*120ms)}
+.ac:hover .ph2 .r{animation:ringf 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ringf{from{--p:0%}to{--p:78%}}
+.ac:hover .mini i{transform-origin:bottom;animation:grow .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*40ms)}
+.ac:hover .g4 span{animation:tile .7s both;animation-delay:calc(500ms + var(--i)*150ms)}
+@keyframes tile{40%{border-color:var(--g2);background:#ff8a3d1f;color:var(--ink)}}
+}
+
+/* hover competencias + servicos */
+.tk,.skc{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+.tk::before,.skc::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),#ff8a3d1f,transparent 60%)}
+.tk>*,.skc>*{position:relative}
+.tk:hover,.skc:hover{transform:translateY(-5px);border-color:#ff8a3d66;box-shadow:0 22px 44px -20px #ff8a3d55}
+.tk:hover::before,.skc:hover::before{opacity:1}
+.tk h3 svg{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.tk:hover h3 svg{transform:rotate(-12deg) scale(1.2)}
+.tkc span{transition:transform .25s,border-color .25s,background .25s,color .25s}
+.tkc span:hover{transform:translateY(-3px);border-color:var(--g2);background:#ff8a3d22;color:#fff}
+.ic{transition:transform .45s cubic-bezier(.3,1.6,.5,1),background .3s}
+.ic svg{transition:color .3s}
+.skc:hover .ic{transform:scale(1.12) rotate(-8deg);background:currentColor!important}
+.skc:hover .ic svg{color:#0b1a20}
+.skc .go{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;font-weight:700;color:var(--g2);text-decoration:none;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.skc .go i{font-style:normal;transition:transform .3s}
+.skc:hover .go{opacity:1;transform:none}
+.skc .go:hover i{transform:translateX(4px)}
+@media (hover:none){.skc .go{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+.tk:hover .tkc span{animation:wave .6s both;animation-delay:calc(var(--i)*60ms)}
+@keyframes wave{40%{transform:translateY(-4px);border-color:var(--g2);background:#ff8a3d1f}}
+}
+@media (prefers-reduced-motion:reduce){.tk,.skc,.ic,.tk h3 svg,.tkc span{transition:none}.tk:hover,.skc:hover,.tk:hover h3 svg,.skc:hover .ic{transform:none}}
+
+/* contacto */
+.ct .btn,.opp .btn{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
+.ct .btn:hover,.opp .btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px -12px #000a;border-color:#ff8a3d66}
+.btn.pri:hover{box-shadow:0 16px 34px -12px #ff8a3d88}
+.btn .ar{display:inline-block;transition:transform .25s}
+.btn:hover .ar{transform:translate(3px,-3px)}
+.mail{background:none;border:0;padding:0;font:inherit;color:#cfe7ef;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.mail .ci{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;border:1px solid #ffffff30;text-decoration:none;color:#9dc1cd;transition:border-color .2s,color .2s}
+.mail:hover .ci{border-color:var(--g2);color:var(--g2)}
+.toast{position:fixed;left:50%;bottom:28px;translate:-50% 20px;opacity:0;pointer-events:none;background:#0f2e38;border:1px solid #22c55e66;color:#e8f6fa;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:700;box-shadow:0 18px 40px #0008;transition:opacity .25s,translate .25s;z-index:50}
+.toast.on{opacity:1;translate:-50% 0}
+.toast b{color:#22c55e}
+
+/* fundo animado */
+html{background:var(--bg)}
+#fx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#fx .gl{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(80px);opacity:.16}
+#fx .g1{background:#1f6d82;left:-15vmax;top:-10vmax}
+#fx .g2{background:#ff8a3d;right:-25vmax;bottom:-30vmax;opacity:.07}
+#fx canvas{position:absolute;inset:0;width:100%;height:100%}
+@media (prefers-reduced-motion:no-preference){
+@keyframes gpan{to{transform:translate(64px,64px)}}
+#fx .g1{animation:gdrift 28s ease-in-out infinite alternate}
+#fx .g2{animation:gdrift 34s ease-in-out infinite alternate-reverse}
+@keyframes gdrift{to{transform:translate(12vmax,8vmax)}}
+}
+
+/* oportunidades: contorno online */
+.oc{position:relative;border:1.5px solid #22c55e99!important;box-shadow:0 0 0 6px #22c55e14,0 0 40px -6px #22c55e55}
+.oc::after{content:"";position:absolute;inset:-1.5px;border-radius:inherit;pointer-events:none;border:1.5px solid #4ade80}
+@media (prefers-reduced-motion:no-preference){.oc::after{animation:ocp 3.2s ease-out infinite}
+@keyframes ocp{0%{opacity:.9;box-shadow:0 0 0 0 #22c55e66}100%{opacity:0;box-shadow:0 0 0 16px #22c55e00}}}
+
+/* idioma */
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13px;font-weight:700}
+.lang a,.lang span{padding:6px 10px;line-height:1}
+.lang span{background:var(--panel2);color:var(--ink)}
+.lang a{color:var(--soft)}
+.lang a:hover{color:var(--ink);background:#ffffff0d}
+</style>
+</head>
+<body>
+<div id="fx" aria-hidden="true"><div class="gl g1"></div><div class="gl g2"></div><canvas id="fxc"></canvas></div>
+
+<header><div class="wrap">
+  <a class="brand" href="#topo"><span class="mark">J<span>S</span></span><span>José Sereno<small>Data Analyst · Business Development Specialist</small></span></a>
+  <nav><a href="#trabalho">Projects</a><a href="#ferramentas">AI Tools</a><a href="#competencias">Skills</a><a href="#servicos">Services</a><a href="#sobre">About</a><span class="lang" aria-label="Language"><a href="../" lang="pt" hreflang="pt">PT</a><span aria-current="true">EN</span></span><a class="navcta" href="#contacto">Let's talk</a></nav>
+</div></header>
+
+<section class="sec hero" id="topo">
+  <div>
+    <div class="who"><div class="av"><span class="on" aria-label="Online"></span><img src="../avatar.jpg" alt="José Sereno Fonseca" width="84" height="84"></div><div><b>Hi, I'm José</b><small>Data Analyst · Business Development Specialist</small></div></div>
+    <div class="eb"><span class="dot"></span>Available for projects with clubs, companies and players</div>
+    <h1>Data that drives<br><span class="grad">better decisions.</span></h1>
+    <p class="d">I'm <b>José Sereno Fonseca</b>, Data Analyst and Business Development Specialist with a master's in Big Data Applied to Football. I help <b>clubs</b> recruit better and read their own performance, <b>companies</b> track sales, margins and cash, and <b>players</b> track their fitness and performance across the season. I deliver dashboards, Excel analysis, financial models and apps that the team uses every week.</p>
+    <div class="row"><a class="btn pri" href="#trabalho">See projects</a><a class="btn" href="https://github.com/zecasereno">GitHub profile</a><a class="btn" href="#servicos">Services</a></div>
+    <div class="row" style="margin-top:26px;gap:8px"><span class="pill">Football clubs</span><span class="pill">Companies</span><span class="pill">Players</span><span class="pill">Power BI · Excel · Web</span></div>
+  </div>
+  <div class="vis"><div class="orb" aria-hidden="true"></div>
+    <div class="win">
+      <div class="wtop"><span><i style="background:#f0a2a4"></i><i style="background:#eecb83"></i><i style="background:#83d4b2"></i></span>Insights overview</div>
+      <div class="in">
+        <div class="wt"><h3>From pitch to business</h3><span class="live">Sample view</span></div>
+        <div class="m2">
+          <div class="met"><span>Monthly revenue</span><b>48.2 <small>k€</small></b><div class="track"><i style="width:78%"></i></div></div>
+          <div class="met"><span>xG per game</span><b>1.42 <small>/ game</small></b><div class="track"><i style="width:71%"></i></div></div>
+        </div>
+        <div class="chart"><b>Trend, last 12 periods</b><small>Illustrative view</small><div class="fig" id="fig"></div></div>
+        <div class="wb"><div class="donut"></div><div><b>From data to decision</b><span>Clubs, players and companies</span></div></div>
+      </div>
+    </div>
+    <div class="chip c1"><i style="background:#eaf0ff;color:#4778ed">C</i><div><b>Clubs</b><small>Scouting and performance</small></div></div>
+    <div class="chip c2"><i style="background:#e4f8f1;color:#1f9b74">E</i><div><b>Companies</b><small>Sales and finance</small></div></div>
+  </div>
+</section>
+
+<div class="strip"><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Scouting and sport</span><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Power BI and web dashboards</span><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h8M12 13v4"/></svg>Excel analysis</span><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Financial models</span><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Custom apps</span></div>
+
+<section class="sec" id="perfil"><div class="wrap">
+  <div class="hd"><div><div class="eb">Profile summary</div><h2>From pitch to business.<br><span class="grad">Focused on useful decisions.</span></h2></div><p>I work with decision-makers: sporting directors, coaching staff, management. I know what they need to see and in what format.</p></div>
+  <div class="sum">
+    <p>I'm a Data Analyst and Business Development Specialist. I've worked as sporting director at a club in the Campeonato de Portugal (recruitment, logistics, financial planning and department management) and, before that, as Chief Scout. I build my own tools: analysis dashboards, scouting databases, AI applications and physical monitoring apps.</p>
+    <p>I do the same work for <b>clubs, companies and players</b>: management dashboards, Excel analysis, financial models, customer segmentation and custom apps, as fixed projects or monthly retainers.</p>
+    <div class="row" style="gap:8px"><span class="pill">Recruitment</span><span class="pill">Performance analysis</span><span class="pill">Sales and KPIs</span><span class="pill">Finance and treasury</span><span class="pill">Planning</span></div>
+  </div>
+  <div class="stats">
+    <div class="st"><span class="sti"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.5c2.4.2 4 1.8 4.5 4.5"/></svg></span><b class="grad">8,000+</b><h3>Players analysed</h3><p>Across scouting, league mapping and databases.</p></div>
+    <div class="st"><span class="sti"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/></svg></span><b class="grad">30+</b><h3>Players on daily wellness</h3><p>Daily logging of sleep, fatigue, stress and muscle soreness.</p></div>
+    <div class="st"><span class="sti"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><b class="grad">2×</b><h3>Championship round</h3><p>Campeonato de Portugal: Elvas SAD (2024/25) and CD Trofense (2025/26). Plus a Portuguese Cup quarter-final, knocking out a top-flight club.</p></div>
+    <div class="st"><span class="sti"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><b class="grad">20+</b><h3>Dashboards delivered</h3><p>For sport and business, in Power BI, Excel and web.</p></div>
+    <div class="st"><span class="sti"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg></span><b class="grad">3 languages</b><h3>Portuguese, English, Spanish</h3><p>Working with clubs in Portugal, Spain and Brazil.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="trabalho" style="padding-top:0"><div class="wrap">
+  <div class="hd"><div><div class="eb">Work</div><h2>Projects that turn<br>data into <span class="grad">decisions.</span></h2></div><p>Clubs, companies and players are not named, for confidentiality. Demo videos use fictitious data; the real tools are shown in a meeting.</p></div>
+  <div class="seg" id="area" role="tablist" aria-label="Area"><button role="tab" id="a-sport" data-a="sport" aria-selected="true">Clubs</button><button role="tab" id="a-player" data-a="player" aria-selected="false">Players</button><button role="tab" id="a-biz" data-a="biz" aria-selected="false">Companies</button></div>
+  <div class="tool"><div class="row" id="flt" role="group" aria-label="Filter projects" style="gap:8px"></div><input class="srch" id="q" type="search" placeholder="Search projects" aria-label="Search projects"></div>
+  <div class="grid" id="grid"></div>
+  <p class="none" id="none" hidden>No projects match your search.</p>
+</div></section>
+
+<section class="sec" id="ferramentas" style="padding-top:0"><div class="wrap">
+  <div class="hd"><div><div class="eb"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg> My own AI tools</div><h2>Beyond dashboards.<br><span class="grad">Smart tools.</span></h2></div><p>Applications I built and use day to day. I adapt them to each club's or player's profile, league and department.</p></div>
+  <div class="ai2">
+    <article class="ac">
+      <div class="av2"><div class="grid-bg"></div>
+        <div class="mw"><div class="mt"><span class="dots"><i></i><i></i><i></i></span>Scout AI / profile ranking<span class="tg">Project</span></div>
+          <div class="mh"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg> Recruitment pipeline</div><div class="ps2"><span class="pn">01</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><div><b>Wyscout export</b><small>League players and metrics</small></div><span class="ok"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></span></div><div class="ps2"><span class="pn">02</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><div><b>Profile requested by the club</b><small>Position, age, attributes</small></div><span class="ok"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></span></div><div class="ps2"><span class="pn">03</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><div><b>Ranking by similarity</b><small>Shortlist to watch on video</small></div><span class="ok ok3"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></span></div><div class="rank2"><div><span>Player F</span><span class="b"><i style="width:92%"></i></span><span class="num">92%</span></div><div><span>Player G</span><span class="b"><i style="width:87%"></i></span><span class="num">87%</span></div></div></div>
+        <span class="fchip f1"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg> Python · Claude API</span><span class="fchip f2"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg> Shortlist by position</span>
+        <button class="play" data-v="scoutia" data-t="Scout AI" aria-label="Watch video demo">▶</button>
+      </div>
+      <div class="ab2"><div class="meta"><span>AI recruitment</span><span class="pill2">Own tool</span></div>
+        <h3>Scout AI · player ranking by profile</h3>
+        <p>Reads a league's Wyscout exports, compares every player with the profile the club asked for and returns a shortlist ranked by similarity. Hours of screening become minutes, and the scout's eye goes where it matters: watching games.</p>
+        <div class="tg1"><span>Wyscout import</span><span>Profile by position</span><span>Ranking by similarity</span><span>Shortlist</span></div>
+        <div class="tg2"><span>Python</span><span>Claude API</span><span>Claude Code</span><span>Wyscout</span></div>
+        <div class="lk2"><button data-v="scoutia" data-t="Scout AI">Watch demo ▶</button><a href="#contacto">Request access ↗</a></div>
+      </div>
+    </article>
+    <article class="ac">
+      <div class="av2"><div class="grid-bg"></div>
+        <div class="mw mw2"><div class="mt"><span class="live2"></span>Monitoring app<span class="tg">App web</span></div>
+          <div class="ph2"><div class="r"><b>7.8</b></div><div><small>Wellness today</small><div class="mini"><i style="height:55%" class=""></i><i style="height:72%" class=""></i><i style="height:40%" class=""></i><i style="height:84%" class=""></i><i style="height:60%" class=""></i><i style="height:96%" class="h"></i><i style="height:32%" class=""></i><i style="height:58%" class=""></i><i style="height:70%" class=""></i><i style="height:45%" class=""></i><i style="height:88%" class=""></i><i style="height:64%" class=""></i></div><small>GPS load, 12 days</small></div></div>
+          <div class="g4"><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/></svg> Daily wellness</span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/></svg> GPS load</span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v7M8 22l4-7 4 7M7 11h10"/></svg> Injury map</span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-4M11 16V8M15 16v-6"/></svg> Recovery impact</span></div></div>
+        <span class="fchip f1"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg> Firebase · PWA</span><span class="fchip f2"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg> Daily logging on mobile</span>
+        <button class="play" data-v="fisio" data-t="Physical monitoring app" aria-label="Watch video demo">▶</button>
+      </div>
+      <div class="ab2"><div class="meta"><span>Player monitoring</span><span class="pill2">Own tool</span></div>
+        <h3>Physical monitoring app for players</h3>
+        <p>Built for the player and the people around them: fitness coach, physiotherapist or medical department. It brings together daily wellness, GPS load, match data, an injury map and the effect of each recovery session, with season-by-season history to track progress.</p>
+        <div class="tg1"><span>Daily wellness</span><span>GPS load</span><span>Injury map</span><span>Season history</span></div>
+        <div class="tg2"><span>Firebase</span><span>PWA</span><span>GDPR</span></div>
+        <div class="lk2"><button data-v="fisio" data-t="Physical monitoring app">Watch demo ▶</button><a href="#contacto">I want one ↗</a></div>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="sec" id="competencias"><div class="wrap tkw">
+  <div><div class="eb">Tools and skills</div><h2>Tools to explore.<br><span class="grad">Skills to explain.</span></h2><p>From collecting and validating the data to the final dashboard and the conversation with whoever decides. I use the tool that fits the problem, not the other way round.</p><a class="tl" href="#sobre">See background ↗</a></div>
+  <div class="tkg"><div class="tk"><h3><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>Data and analysis</h3><div class="tkc"><span>Data Analysis</span><span>Big Data</span><span>Performance Analysis</span><span>Python</span><span>Google Colab</span><span>Machine learning and clustering</span><span>Data cleaning and validation</span></div></div><div class="tk"><h3><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l3.8 2.8-1.5 4.5H9.7l-1.5-4.5z"/><path d="M12 3v4.5M20.6 9.3l-4.8 1M17.3 19.5l-3-4.7M6.7 19.5l3-4.7M3.4 9.3l4.8 1"/></svg>Football and scouting</h3><div class="tkc"><span>Wyscout</span><span>Hudl StatsBomb</span><span>ScoutingSystem</span><span>Sportsbase</span><span>Transfermarkt</span><span>FPF – SCORE</span><span>FIFA – TMS</span><span>E-Liga</span><span>Portal de Clubes</span><span>Player Recruitment Optimisation</span><span>Scouting Network Design</span></div></div><div class="tk"><h3><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-4M11 16V8M15 16v-6M19 16V5"/></svg>BI and visualisation</h3><div class="tkc"><span>Power BI</span><span>Tableau</span><span>Web dashboards</span><span>KPIs and reporting</span><span>Data visualisation</span><span>Canva Pro</span></div></div><div class="tk"><h3><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Business and productivity</h3><div class="tkc"><span>Advanced Excel</span><span>PowerPoint</span><span>Word</span><span>Google Workspace</span><span>Basecamp</span><span>Zoho CRM</span><span>SAP</span><span>Financial models</span><span>Report automation</span></div></div><div class="tk"><h3><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>AI and development</h3><div class="tkc"><span>Claude API</span><span>Claude Code</span><span>AI-assisted analysis</span><span>Firebase apps</span><span>Notion</span><span>GDPR</span></div></div><div class="tk"><h3><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.5c2.4.2 4 1.8 4.5 4.5"/></svg>Soft skills and languages</h3><div class="tkc"><span>Leadership</span><span>Decision-making</span><span>Negotiation</span><span>Strategic thinking</span><span>Resilience</span><span>Communication</span><span>Portuguese (native)</span><span>Spanish (fluent)</span><span>English (fluent)</span></div></div></div>
+</div></section>
+
+<section class="sec skills" id="servicos"><div class="wrap">
+  <div class="hd"><div><div class="eb">Services</div><h2>What I can do<br><span class="grad">for your club, career or company.</span></h2></div><p>Available separately or as a package, as a fixed project or monthly retainer. Pricing comes with the proposal, after a free discovery meeting.</p></div>
+  <h3 class="sgh">For clubs</h3>
+  <div class="skg4">
+    <div class="skc"><div class="ic" style="background:#ff8a3d22;color:#ff8a3d"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><h3>Scouting and recruitment</h3><p>League mapping, shortlists by position, player reports and the club's own database.</p></div>
+    <div class="skc"><div class="ic" style="background:#4fd1e822;color:#4fd1e8"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-4M11 16V8M15 16v-6M19 16V5"/></svg></div><h3>Analysis dashboards</h3><p>Weekly team and season reports, squad comparison and opposition reports.</p></div>
+    <div class="skc"><div class="ic" style="background:#ffb86b22;color:#ffb86b"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>Custom apps</h3><p>Wellness and physical load monitoring for coaching staff, the medical department or physiotherapist.</p></div>
+    <div class="skc"><div class="ic" style="background:#ffc98a22;color:#ffc98a"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-5h14v5"/></svg></div><h3>Planning and structure</h3><p>Sporting and financial plans, investor presentations and department structure.</p></div>
+  </div>
+  <h3 class="sgh">For players</h3>
+  <div class="skg4">
+    <div class="skc"><div class="ic" style="background:#4fd1e822;color:#4fd1e8"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/><path d="M3.5 12h4l2-3 3 6 2-3h6"/></svg></div><h3>Physical monitoring</h3><p>Your own app with daily wellness, load, minutes and injuries, shared with your physio or fitness coach.</p></div>
+    <div class="skc"><div class="ic" style="background:#ff8a3d22;color:#ff8a3d"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><h3>Performance report</h3><p>Monthly or season reports with match data and comparison against the league average for the position.</p></div>
+    <div class="skc"><div class="ic" style="background:#ffc98a22;color:#ffc98a"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></div><h3>Transfer market dossier</h3><p>A profile with numbers and highlights for your agent to show clubs in the transfer window.</p></div>
+    <div class="skc"><div class="ic" style="background:#ffb86b22;color:#ffb86b"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Confidentiality</h3><p>Health and performance data belong to the player. They stay private and are handled under GDPR.</p></div>
+  </div>
+  <h3 class="sgh">For companies</h3>
+  <div class="skg4">
+    <div class="skc"><div class="ic" style="background:#ff8a3d22;color:#ff8a3d"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><h3>Management dashboards</h3><p>Sales, margins, targets, operations and orders on one screen, in Power BI, Excel or web.</p></div>
+    <div class="skc"><div class="ic" style="background:#4fd1e822;color:#4fd1e8"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h8M12 13v4"/></svg></div><h3>Excel analysis and automation</h3><p>Data cleaning and merging, reports that update themselves, and an end to monthly copy-paste.</p></div>
+    <div class="skc"><div class="ic" style="background:#ffc98a22;color:#ffc98a"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5a4 4 0 1 0 0 7M7 11h6M7 13.5h6"/></svg></div><h3>Financial models</h3><p>Business plans with scenarios, cash flow and treasury, plus presentations for banks and investors.</p></div>
+    <div class="skc"><div class="ic" style="background:#ffb86b22;color:#ffb86b"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.5c2.4.2 4 1.8 4.5 4.5"/></svg></div><h3>Customers and forecasting</h3><p>Customer segmentation, at-risk customers, sales forecasting and AI on company data.</p></div>
+  </div>
+  <div style="margin-top:28px"><a class="btn" href="#contacto">Book a meeting</a></div>
+</div></section>
+
+<section class="sec" id="sobre"><div class="wrap ab">
+  <div class="mark">J<span>S</span></div>
+  <div><div class="eb">About me</div><h2>A data analyst who builds his own tools.</h2><p>I started in scouting, became Chief Scout and moved up to sporting director at a club. Along the way I completed a master's in Big Data Applied to Football and started building the tools I was missing. Today I apply the same method to companies: sales, margins, cash and operations.</p><p>I work with data because it helps people decide better, not to replace the eye of someone who watches games. Every tool I deliver is designed so the club's staff can use it without depending on me.</p></div>
+  <div class="side">
+    <div><b>Education</b><small>PG Data &amp; AI · NOVA SBE<br>MSc Big Data Applied to Football · UCAM<br>BSc Business Management · Universidade Europeia (in progress)</small></div>
+    <div><b>Certifications</b><small>Modern Scouting &amp; Data-Driven Recruitment · Hudl StatsBomb<br>Google Data Analytics Certificate · Google / Coursera</small></div>
+    <div><b>Markets</b><small>Portugal, Spain and Brazil</small></div>
+    <div><b>Languages</b><small>Portuguese, English, Spanish</small></div>
+  </div>
+</div></section>
+
+<section class="sec ct" id="contacto"><div class="wrap">
+  <div class="eb"><span class="dot"></span>Let's talk</div>
+  <h2>Got a data challenge<br>to <span class="grad">solve?</span></h2>
+  <p>Club, player or company: tell me the problem and we'll set up a free discovery meeting.</p>
+  <div class="row cbt"><a class="btn wh" href="https://github.com/zecasereno"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a><a class="btn" href="https://www.linkedin.com/in/joseserenofonseca/"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>LinkedIn</a><a class="btn cp" data-copy="zecaserenofonseca@gmail.com" href="mailto:zecaserenofonseca@gmail.com"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email</a></div>
+  <small>Reach me on LinkedIn or by email: <button type="button" class="mail cp" data-copy="zecaserenofonseca@gmail.com">zecaserenofonseca@gmail.com <span class="ci">Copy</span></button></small>
+</div></section>
+
+<section class="sec opp"><div class="wrap"><div class="oc">
+  <div><div class="eb"><span class="dot"></span>Open to opportunities</div>
+  <h2>Looking for my next role<br><span class="grad">in data.</span></h2>
+  <p>Data Analyst, Junior Data Analyst, BI Analyst, Reporting Analyst, MIS Analyst and related roles, in football or business.</p></div>
+  <div class="ob"><a class="btn pri" href="mailto:zecaserenofonseca@gmail.com?subject=Opportunity%20-%20Jos%C3%A9%20Sereno">Hire José <span class="ar">↗</span></a><a class="btn" href="mailto:zecaserenofonseca@gmail.com"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Send email</a></div>
+</div></div></section>
+
+<footer><span class="brand"><span class="mark" style="width:36px;height:36px">J<span>S</span></span>José Sereno</span><span>© 2026 José Sereno Fonseca</span><a href="#topo">Back to top ↑</a></footer>
+
+<dialog id="dlg" aria-label="Demo"><div class="dh"><div><b id="dlgT"></b><small>Demo with fictitious data</small></div><button class="x" id="dlgX" aria-label="Close">✕</button></div><video id="dlgV" controls muted loop playsinline preload="none"></video></dialog>
+<script>
+{
+const catsA={sport:{all:'All',scout:'Scouting',dash:'Dashboards',app:'Apps',plan:'Planning'},biz:{all:'All',kpi:'Sales and KPIs',fin:'Finance',cli:'Customers',ops:'Operations'},player:{all:'All',fis:'Physical',ren:'Performance'}};const cats=Object.assign({},catsA.sport,catsA.biz,catsA.player);
+const art={
+  jog:`<div class="al">Individual performance</div><div class="big">The player vs<br>the position average.</div><div class="rows2">${[[86,62],[82,72],[80,64]].map(r=>`<div><i style="width:${r[0]}%;background:#9ef0c8"></i></div><div><i style="width:${r[1]}%;background:#ffffff70"></i></div>`).join('')}</div><div class="aft"><span>Wyscout · Excel</span><span>Season · game by game</span></div>`,
+  fis:`<div class="al">Physical monitoring</div><div class="big">Wellness, load<br>and injuries in one place.</div><div class="bars">${[55,72,40,84,60,96,32,58,70,45,88,64].map(h=>`<i style="height:${h}%;${h>90?'background:#ffb3bd':''}"></i>`).join('')}</div><div class="aft"><span>Web app · Firebase</span><span>Phone and tablet</span></div>`,
+  vendas:`<div class="al">Sales and KPIs</div><div class="big">Revenue vs<br>target, month by month.</div><div class="bars">${[48,55,60,57,64,70,63,52,68,76,73].map(h=>`<i style="height:${h}%"></i>`).join('')}</div><div class="aft"><span>Power BI · Excel</span><span>Margin · channels · customers</span></div>`,
+  fin:`<div class="al">Financial model</div><div class="big">Three scenarios,<br>one decision.</div><svg viewBox="0 0 200 50" preserveAspectRatio="none" style="width:100%;height:50px"><polyline points="0,46 50,36 100,24 150,12 200,2" fill="none" stroke="#9ef0c8" stroke-width="3" vector-effect="non-scaling-stroke"/><polyline points="0,46 50,40 100,32 150,22 200,14" fill="none" stroke="#fff" stroke-width="3" vector-effect="non-scaling-stroke"/><polyline points="0,47 50,44 100,40 150,35 200,30" fill="none" stroke="#ffb3bd" stroke-width="2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/></svg><div class="aft"><span>Excel</span><span>Revenue · EBITDA · payback</span></div>`,
+  cli:`<div class="al">Customer segmentation</div><div class="big">Who buys,<br>who is at risk.</div><div class="cnt"><span><b>74</b>VIP</span><span><b>212</b>Loyal</span><span><b>86</b>At risk</span></div><div class="aft"><span>Excel · Python</span><span>Frequency · value</span></div>`,
+  tes:`<div class="al">Treasury</div><div class="big">Your balance for<br>the next 13 weeks.</div><div class="bars">${[70,64,78,74,58,52,60,68,64,55,49,58,66].map((h,i)=>`<i style="height:${h}%;${h<55?'background:#ffb3bd':''}"></i>`).join('')}</div><div class="aft"><span>Excel · Power BI</span><span>Receipts · payments</span></div>`,
+  ops:`<div class="al">Operations</div><div class="sheet"><div><span>No.</span><span>Order</span><span class="num">Status</span></div><div><span>2041</span><span>Turned parts</span><span class="num">In prod.</span></div><div><span>2042</span><span>5-axis milling</span><span class="num">Late</span></div><div><span>2043</span><span>Sheet cutting</span><span class="num">Shipped</span></div></div><div class="aft"><span>Power BI · Web</span><span>Lead times · quality</span></div>`,
+  dash:`<div class="al">Team analysis</div><div class="big">Read the season,<br>game by game.</div><div class="bars">${[50,70,40,85,60,92,55,78,66,88].map(h=>`<i style="height:${h}%"></i>`).join('')}</div><div class="aft"><span>Wyscout</span><span>xG · possession · duels</span></div>`,
+  map:`<div class="al">League mapping</div><div class="sheet"><div><span>Pos.</span><span>Player</span><span class="num">Rating</span></div><div><span>CB</span><span>Player A · Liga 2</span><span class="num">8.1</span></div><div><span>LB</span><span>Player B · Liga 3</span><span class="num">7.8</span></div><div><span>CM</span><span>Player C · 1st RFEF</span><span class="num">7.6</span></div></div><div class="aft"><span>Excel</span><span>Portugal · Spain</span></div>`,
+  db:`<div class="al">Database</div><div class="cnt"><span><b>412</b>Portugal</span><span><b>268</b>Spain</span><span><b>195</b>Brazil</span></div><div class="aft"><span>Notion</span><span>Position · age · contract</span></div>`,
+  heat:`<div class="al">Squad wellness</div><div class="big">Who is<br>on alert today?</div><div class="heat">${Array.from({length:30},(_, i)=>{const v=(i*37+11)%17;return `<i style="background:${v<9?'#9ef0c8':v<14?'#ffffff70':v<16?'#ffd77a':'#ff8a9a'}"></i>`}).join('')}</div><div class="aft"><span>Hooper Index</span><span>Sleep · fatigue · stress · soreness</span></div>`,
+  plan:`<div class="al">5-year plan</div><div class="big">Two scenarios,<br>one plan.</div><svg viewBox="0 0 200 50" preserveAspectRatio="none" style="width:100%;height:50px"><polyline points="0,46 50,38 100,28 150,16 200,4" fill="none" stroke="#fff" stroke-width="3" vector-effect="non-scaling-stroke"/><polyline points="0,46 50,42 100,36 150,30 200,24" fill="none" stroke="#ffffff80" stroke-width="2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/></svg><div class="aft"><span>Excel · presentation</span><span>Trajectory · conservative</span></div>`,
+  org:`<div class="al">Structure</div><div class="orgv"><span class="t">Sporting director</span><div><span>Medical</span><span>Performance</span><span>Logistics</span><span>Scouting</span></div></div><div class="aft"><span>Processes</span><span>Weekly reporting by area</span></div>`
+};
+const work=[
+  {ar:'player',c:'fis',a:'fis',vid:'fisio',bg:'linear-gradient(135deg,#104f42,#168467)',feat:'Own tool',t:'Physical monitoring app for players',d:'Daily wellness, GPS load, match data, injury map and the effect of recovery sessions, with season history. Used on mobile by the player and the people around them.',tags:['App web','Firebase','Recovery']},
+  {ar:'player',c:'ren',a:'jog',vid:'jogador',bg:'linear-gradient(135deg,#10213c,#1e3b6c 65%,#3c5ea0)',ex:1,t:'Individual performance report',d:'Minutes, goals, match rating, action map and comparison with the league average for the position. For the player, the agent and for showing to clubs.',tags:['Wyscout','Excel','Market']},
+  {ar:'biz',c:'kpi',a:'vendas',vid:'vendas',bg:'linear-gradient(135deg,#10213c,#1e3b6c 65%,#3c5ea0)',t:'Sales and commercial KPI dashboard',d:'Revenue vs target, margin by product family, sales by channel and top customers, updated every month.',tags:['Power BI','Excel','KPIs']},
+  {ar:'biz',c:'fin',a:'fin',vid:'financeiro',bg:'linear-gradient(135deg,#104f42,#168467)',t:'Financial model and business plan',d:'Revenue, EBITDA and payback across three scenarios, with editable assumptions and a presentation for investors and banks.',tags:['Excel','Scenarios','Investors']},
+  {ar:'biz',c:'cli',a:'cli',vid:'clientes',bg:'linear-gradient(135deg,#30225e,#624b9c)',ex:1,t:'Customer segmentation',d:'Groups customers by purchase frequency and value and flags those at risk, with a recommended action for each group.',tags:['Excel','Python','Customers']},
+  {ar:'biz',c:'fin',a:'tes',vid:'tesouraria',bg:'linear-gradient(135deg,#15405e,#257a91)',ex:1,t:'Treasury and cash flow',d:'13-week cash forecast, receivables by age and alerts when the balance drops below the minimum.',tags:['Excel','Power BI','Treasury']},
+  {ar:'biz',c:'ops',a:'ops',vid:'operacoes',bg:'linear-gradient(135deg,#603320,#a95e32)',ex:1,t:'Operations and orders',d:'Orders per week, lead times, on-time delivery and defects, with the list of orders in progress.',tags:['Power BI','Web','Operations']},
+  {ar:'sport',c:'dash',a:'dash',vid:'equipa',bg:'linear-gradient(135deg,#10213c,#1e3b6c 65%,#3c5ea0)',feat:'Featured',t:'Weekly team report – Wyscout',d:'A visual season dashboard, updated every week, used by the coaching staff on a tablet and exported to PDF.',tags:['Wyscout','HTML','PDF']},
+  {ar:'sport',c:'scout',a:'map',vid:'mapeamento',bg:'linear-gradient(135deg,#104f42,#168467)',t:'League mapping for a Brazilian club',d:'Teams and players from the Portuguese and Spanish leagues, position by position, delivered in phases.',tags:['Wyscout','Excel','Scouting']},
+  {ar:'sport',c:'scout',a:'db',vid:'scoutup',bg:'linear-gradient(135deg,#15405e,#257a91)',t:'ScoutUP – scouting database',d:'Players from Portugal, Spain and Brazil in a database shared with the coaching staff, filterable by position, age and contract.',tags:['Notion','Database']},
+  {ar:'sport',c:'app',a:'heat',vid:'wellness',bg:'linear-gradient(135deg,#30225e,#624b9c)',t:'Squad wellness – Hooper Index',d:'Daily logging for 30+ players, with alerts for the coaching staff and medical department.',tags:['Power BI','Google Sheets','Hooper']},
+  {ar:'sport',c:'plan',a:'plan',vid:'plano',bg:'linear-gradient(135deg,#603320,#a95e32)',t:'5-year sporting and financial plan',d:'Financial model with two scenarios and an English presentation for a foreign investor.',tags:['Excel','Presentation','Investors']},
+  {ar:'sport',c:'plan',a:'org',vid:'organizacao',bg:'linear-gradient(135deg,#33475f,#537d9a)',t:'Sporting department structure',d:'An oversight system for the medical, performance, logistics and scouting areas, with owners and weekly reporting.',tags:['Processes','Management']}
+];
+const grid=document.getElementById('grid'),flt=document.getElementById('flt'),q=document.getElementById('q'),none=document.getElementById('none');
+grid.innerHTML=work.map(w=>`<article class="card" data-c="${w.c}" data-ar="${w.ar}"><div class="art" style="background:${w.bg}">${art[w.a]}<button class="play" data-v="${w.vid}" data-t="${w.t}" aria-label="Watch video demo">▶</button></div><div class="cb"><div class="ty"><span>${cats[w.c]}</span>${w.feat?`<span class="badge">${w.feat}</span>`:''}${w.ex?`<span class="badge ex">Example</span>`:''}</div><h3>${w.t}</h3><p>${w.d}</p><div class="tags">${w.tags.map(x=>`<span>${x}</span>`).join('')}</div><button class="lk" data-v="${w.vid}" data-t="${w.t}">Watch demo <span>▶</span></button></div></article>`).join('');
+let area='sport',act='all';
+const counts=k=>work.filter(w=>w.ar===area&&(k==='all'||w.c===k)).length;
+const drawF=()=>{flt.innerHTML=Object.entries(catsA[area]).map(([k,v])=>`<button class="f" id="f-${k}" data-k="${k}" aria-pressed="${k===act}">${v}<span>${counts(k)}</span></button>`).join('')};
+const apply=()=>{const s=q.value.trim().toLowerCase();let n=0;
+  grid.querySelectorAll('.card').forEach(c=>{const ok=c.dataset.ar===area&&(act==='all'||c.dataset.c===act)&&(!s||c.textContent.toLowerCase().includes(s));c.hidden=!ok;if(ok)n++});none.hidden=n>0};
+drawF();apply();
+document.getElementById('area').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;area=b.dataset.a;act='all';document.querySelectorAll('#area button').forEach(x=>x.setAttribute('aria-selected',x===b));drawF();apply()});
+flt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;act=b.dataset.k;flt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));apply()});
+q.addEventListener('input',apply);
+const dlg=document.getElementById('dlg'),dv=document.getElementById('dlgV');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;document.getElementById('dlgT').textContent=b.dataset.t;dv.poster='../videos/'+b.dataset.v+'.jpg';dv.src='../videos/'+b.dataset.v+'.mp4';if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');const pr=dv.play();if(pr)pr.catch(()=>{})});
+const closeD=()=>{dv.pause();dlg.close?dlg.close():dlg.removeAttribute('open')};
+document.getElementById('dlgX').onclick=closeD;dlg.addEventListener('click',e=>{if(e.target===dlg)closeD()});dlg.addEventListener('close',()=>dv.pause());
+
+
+const fig=document.getElementById('fig');const ns='http://www.w3.org/2000/svg';const s=document.createElementNS(ns,'svg');fig.appendChild(s);
+let v=[.2,.55,.35,.7,.5,.95,.65,.85,.8,1.1,.95,1.3],from=v.slice(),to=v.slice(),t0=0;
+const curve=P=>{let d=`M${P[0][0]},${P[0][1]}`;for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2;d+=` C${p1[0]+(p2[0]-p0[0])/6},${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6},${p2[1]-(p3[1]-p1[1])/6} ${p2[0]},${p2[1]}`}return d};
+const draw=()=>{const W=fig.clientWidth,H=fig.clientHeight,pl=26,pb=16,mn=0,mx=1.6;
+  const X=i=>pl+i/(v.length-1)*(W-pl-6),Y=y=>4+(mx-y)/(mx-mn)*(H-pb-4);
+  let o='';[0,.5,1,1.5].forEach(t=>{o+=`<line x1="${pl}" x2="${W}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${pl-6}" y="${Y(t)+4}" text-anchor="end" font-size="12" fill="var(--soft)">${String(t)}</text>`});
+  const P=v.map((y,i)=>[X(i),Y(y)]),d=curve(P),last=P[P.length-1];
+  o+=`<defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--g2)" stop-opacity=".35"/><stop offset="1" stop-color="var(--g2)" stop-opacity="0"/></linearGradient></defs><path d="${d} L${last[0]},${Y(mn)} L${P[0][0]},${Y(mn)}Z" fill="url(#ga)"/><path d="${d}" fill="none" stroke="var(--g2)" stroke-width="2.5"/><circle cx="${last[0]}" cy="${last[1]}" r="9" fill="var(--g3)" opacity=".25" class="pulse"/><circle cx="${last[0]}" cy="${last[1]}" r="4" fill="var(--g3)"/>`;
+  s.innerHTML=o};
+const ro=new ResizeObserver(draw);ro.observe(fig);
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce){
+  const step=()=>{from=v.slice();let n=to[to.length-1]+(Math.random()-.42)*.28;n=Math.max(.25,Math.min(1.45,n));to=v.slice(1).concat([n]);
+    to=to.map((y,i)=>i<to.length-1?y:n);t0=performance.now();requestAnimationFrame(anim)};
+  const anim=t=>{const k=Math.min(1,(t-t0)/900),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;v=from.map((y,i)=>y+(to[i]-y)*e);draw();if(k<1)requestAnimationFrame(anim)};
+  setInterval(step,2200);
+  const mets=document.querySelectorAll('.met .track i');setInterval(()=>mets.forEach(m=>{m.style.width=(45+Math.random()*45)+'%'}),2600);
+}
+}
+</script>
+
+<script>
+(()=>{const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('.sum,.st').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+if(rm)return;
+document.querySelectorAll('.st b').forEach(b=>{const t=b.textContent,m=t.match(/^(\d[\d\s]*\d|\d)(.*)$/);if(!m)return;const n=parseInt(m[1].replace(/\s/g,'')),suf=m[2];let run=0;
+const fmt=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,',')+suf;
+b.closest('.st').addEventListener('mouseenter',()=>{const id=++run,t0=performance.now(),d=n>100?900:600;
+const step=now=>{if(id!==run)return;const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);b.textContent=fmt(Math.round(n*e));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})})})();
+</script>
+<script>
+(()=>{const g=document.getElementById('grid');if(!g)return;
+g.querySelectorAll('.bars,.sheet,.orgv div,.rows2').forEach(p=>[...p.children].forEach((c,i)=>{c.style.setProperty('--i',i);c.querySelectorAll('i').forEach(x=>x.style.setProperty('--i',i))}));
+g.querySelectorAll('.heat i').forEach(c=>c.style.setProperty('--r',Math.floor(Math.random()*700)));
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const count=(el,n,dec)=>{const t0=performance.now(),d=900,id=(el._r=(el._r||0)+1);const f=now=>{if(el._r!==id)return;const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3),v=n*e;el.textContent=dec?v.toFixed(1):Math.round(v);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+g.querySelectorAll('.card').forEach(c=>c.addEventListener('mouseenter',()=>{
+ c.querySelectorAll('.cnt b').forEach(b=>{b._n=b._n||+b.textContent;count(b,b._n)});
+ c.querySelectorAll('.sheet .num').forEach(b=>{if(b._n===undefined){const v=parseFloat(b.textContent);b._n=isNaN(v)?null:v}if(b._n!==null)count(b,b._n,1)});
+}))})();
+</script>
+
+<script>
+(()=>{const S=document.getElementById('ferramentas');if(!S)return;
+S.querySelectorAll('.mw').forEach(w=>{w.querySelectorAll('.ps2').forEach((e,i)=>e.style.setProperty('--i',i));w.querySelectorAll('.rank2 .b i,.mini i,.g4 span').forEach(()=>{});
+[...w.querySelectorAll('.rank2 .b i')].forEach((e,i)=>e.style.setProperty('--i',i));[...w.querySelectorAll('.mini i')].forEach((e,i)=>e.style.setProperty('--i',i));[...w.querySelectorAll('.g4 span')].forEach((e,i)=>e.style.setProperty('--i',i))});
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const cnt=(el,n,dec,suf,delay)=>{const id=(el._r=(el._r||0)+1);setTimeout(()=>{const t0=performance.now();const f=now=>{if(el._r!==id)return;const k=Math.min(1,(now-t0)/1000),e=1-Math.pow(1-k,3),v=n*e;el.textContent=(dec?v.toFixed(1):Math.round(v))+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)},delay)};
+S.querySelectorAll('.ac').forEach(c=>c.addEventListener('mouseenter',()=>{
+ const r=c.querySelector('.ph2 .r b');if(r)cnt(r,7.8,1,'',0);
+ c.querySelectorAll('.rank2 .num').forEach((b,i)=>{b._n=b._n||parseInt(b.textContent);cnt(b,b._n,0,'%',700+i*120)});
+}))})();
+</script>
+
+<script>
+(()=>{document.querySelectorAll('.tkc').forEach(c=>[...c.children].forEach((e,i)=>e.style.setProperty('--i',i)));
+document.querySelectorAll('.tk,.skc').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+document.querySelectorAll('.skc').forEach(c=>{const a=document.createElement('a');a.className='go';a.href='#contacto';a.innerHTML='Request a proposal <i>→</i>';c.appendChild(a)})})();
+</script>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(()=>{const t=document.getElementById('toast');let h;
+const show=m=>{t.innerHTML=m;t.classList.add('on');clearTimeout(h);h=setTimeout(()=>t.classList.remove('on'),2600)};
+document.querySelectorAll('.cp').forEach(el=>el.addEventListener('click',e=>{const v=el.dataset.copy;
+ const ok=()=>{show('<b>✓</b> Email copied: '+v);const c=el.querySelector('.ci');if(c){c.textContent='Copied ✓';setTimeout(()=>c.textContent='Copy',2600)}};
+ if(el.tagName==='BUTTON')e.preventDefault();
+ if(navigator.clipboard)navigator.clipboard.writeText(v).then(ok,()=>{});}))})();
+</script>
+
+<script>
+(()=>{const c=document.getElementById('fxc');if(!c)return;const x=c.getContext('2d');const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,D,P=[],mx=-1e4,my=-1e4,run=true;
+const init=()=>{D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);
+ const n=Math.round(Math.min(110,W*H/16000));P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:.5+Math.random()*1.4,vx:(Math.random()-.5)*.12,vy:-.05-Math.random()*.15,t:Math.random()*6.28,s:.008+Math.random()*.02,o:Math.random()<.18}))};
+const draw=()=>{x.clearRect(0,0,W,H);
+ for(const p of P){if(!rm){p.x+=p.vx;p.y+=p.vy;p.t+=p.s;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}if(p.x<-5)p.x=W+5;if(p.x>W+5)p.x=-5}
+  const a=.25+.45*(.5+.5*Math.sin(p.t));x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fillStyle=p.o?`rgba(255,138,61,${a})`:`rgba(150,215,232,${a})`;x.fill()}
+ const near=P.filter(p=>Math.hypot(p.x-mx,p.y-my)<160);
+ for(let i=0;i<near.length;i++)for(let j=i+1;j<near.length;j++){const a=near[i],b=near[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<120){x.strokeStyle=`rgba(150,215,232,${.18*(1-d/120)})`;x.lineWidth=.7;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+};
+const loop=()=>{if(run){draw()}requestAnimationFrame(loop)};
+init();addEventListener('resize',init);
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
+document.addEventListener('visibilitychange',()=>run=!document.hidden);
+if(rm){draw();addEventListener('resize',draw)}else loop()})();
+</script>
+</body>
+</html>
