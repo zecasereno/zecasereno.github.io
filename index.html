@@ -314,6 +314,33 @@ footer a{color:var(--g2);font-weight:700}
 .card:hover .big{animation:up .5s both}
 @keyframes up{from{transform:translateY(8px);opacity:.3}}
 }
+
+/* hover ferramentas IA */
+.rank2{margin-right:58px}
+@property --p{syntax:'<percentage>';inherits:false;initial-value:78%}
+.ph2 .r{background:conic-gradient(var(--g3) 0 var(--p),var(--line) 0)}
+.ok3{opacity:0}
+.ac{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+.ac:hover{transform:translateY(-6px);border-color:#ff8a3d66;box-shadow:0 26px 56px -24px #ff8a3d66}
+.mt .tg{display:none}
+.fchip{transition:translate .5s cubic-bezier(.2,.8,.2,1)}
+.ac:hover .fchip.f1{translate:8px -6px}
+.ac:hover .fchip.f2{translate:-8px 6px}
+.ac:hover .play{transform:scale(1.12);animation:ring 1.4s ease-out infinite}
+.ac .mw{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:no-preference){
+.ac:hover .ps2{animation:stp .6s both;animation-delay:calc(var(--i)*220ms)}
+@keyframes stp{40%{border-color:var(--g2);background:#ff8a3d14}100%{border-color:var(--line)}}
+.ac:hover .ok3{animation:okin .4s cubic-bezier(.3,1.6,.5,1) .55s both}
+@keyframes okin{from{opacity:0;transform:scale(0)}to{opacity:1;transform:none}}
+.ac:first-child:hover .mw{transform:translateY(-74px)}
+.ac:hover .rank2 .b i{transform-origin:left;animation:grow2 .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(700ms + var(--i)*120ms)}
+.ac:hover .ph2 .r{animation:ringf 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ringf{from{--p:0%}to{--p:78%}}
+.ac:hover .mini i{transform-origin:bottom;animation:grow .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*40ms)}
+.ac:hover .g4 span{animation:tile .7s both;animation-delay:calc(500ms + var(--i)*150ms)}
+@keyframes tile{40%{border-color:var(--g2);background:#ff8a3d1f;color:var(--ink)}}
+}
 </style>
 </head>
 <body>
@@ -376,12 +403,12 @@ footer a{color:var(--g2);font-weight:700}
 </div></section>
 
 <section class="sec" id="ferramentas" style="padding-top:0"><div class="wrap">
-  <div class="hd"><div><div class="eb"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg> Ferramentas próprias com IA</div><h2>Para além dos dashboards.<br><span class="grad">Ferramentas inteligentes.</span></h2></div><p>Aplicações que desenvolvi e uso no dia a dia. Adapto-as ao perfil, à liga e ao departamento de cada clube ou jogador. Os casos reais estão identificados.</p></div>
+  <div class="hd"><div><div class="eb"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg> Ferramentas próprias com IA</div><h2>Para além dos dashboards.<br><span class="grad">Ferramentas inteligentes.</span></h2></div><p>Aplicações que desenvolvi e uso no dia a dia. Adapto-as ao perfil, à liga e ao departamento de cada clube ou jogador.</p></div>
   <div class="ai2">
     <article class="ac">
       <div class="av2"><div class="grid-bg"></div>
         <div class="mw"><div class="mt"><span class="dots"><i></i><i></i><i></i></span>Scout IA / ranking por perfil<span class="tg">Projeto</span></div>
-          <div class="mh"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg> Pipeline de recrutamento</div><div class="ps2"><span class="pn">01</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><div><b>Exportação Wyscout</b><small>Jogadores e métricas da liga</small></div><span class="ok"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></span></div><div class="ps2"><span class="pn">02</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><div><b>Perfil pedido pelo clube</b><small>Posição, idade, características</small></div><span class="ok"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></span></div><div class="ps2"><span class="pn">03</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><div><b>Ranking por proximidade</b><small>Lista curta para ver em vídeo</small></div><span class="ok"></span></div><div class="rank2"><div><span>Jogador F</span><span class="b"><i style="width:92%"></i></span><span class="num">92%</span></div><div><span>Jogador G</span><span class="b"><i style="width:87%"></i></span><span class="num">87%</span></div></div></div>
+          <div class="mh"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg> Pipeline de recrutamento</div><div class="ps2"><span class="pn">01</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><div><b>Exportação Wyscout</b><small>Jogadores e métricas da liga</small></div><span class="ok"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></span></div><div class="ps2"><span class="pn">02</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><div><b>Perfil pedido pelo clube</b><small>Posição, idade, características</small></div><span class="ok"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></span></div><div class="ps2"><span class="pn">03</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><div><b>Ranking por proximidade</b><small>Lista curta para ver em vídeo</small></div><span class="ok ok3"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></span></div><div class="rank2"><div><span>Jogador F</span><span class="b"><i style="width:92%"></i></span><span class="num">92%</span></div><div><span>Jogador G</span><span class="b"><i style="width:87%"></i></span><span class="num">87%</span></div></div></div>
         <span class="fchip f1"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg> Python · API do Claude</span><span class="fchip f2"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg> Shortlist por posição</span>
         <button class="play" data-v="scoutia" data-t="Scout IA" aria-label="Ver demonstração em vídeo">▶</button>
       </div>
@@ -561,6 +588,18 @@ const count=(el,n,dec)=>{const t0=performance.now(),d=900,id=(el._r=(el._r||0)+1
 g.querySelectorAll('.card').forEach(c=>c.addEventListener('mouseenter',()=>{
  c.querySelectorAll('.cnt b').forEach(b=>{b._n=b._n||+b.textContent;count(b,b._n)});
  c.querySelectorAll('.sheet .num').forEach(b=>{if(b._n===undefined){const v=parseFloat(b.textContent.replace(',','.'));b._n=isNaN(v)?null:v}if(b._n!==null)count(b,b._n,1)});
+}))})();
+</script>
+
+<script>
+(()=>{const S=document.getElementById('ferramentas');if(!S)return;
+S.querySelectorAll('.mw').forEach(w=>{w.querySelectorAll('.ps2').forEach((e,i)=>e.style.setProperty('--i',i));w.querySelectorAll('.rank2 .b i,.mini i,.g4 span').forEach(()=>{});
+[...w.querySelectorAll('.rank2 .b i')].forEach((e,i)=>e.style.setProperty('--i',i));[...w.querySelectorAll('.mini i')].forEach((e,i)=>e.style.setProperty('--i',i));[...w.querySelectorAll('.g4 span')].forEach((e,i)=>e.style.setProperty('--i',i))});
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const cnt=(el,n,dec,suf,delay)=>{const id=(el._r=(el._r||0)+1);setTimeout(()=>{const t0=performance.now();const f=now=>{if(el._r!==id)return;const k=Math.min(1,(now-t0)/1000),e=1-Math.pow(1-k,3),v=n*e;el.textContent=(dec?v.toFixed(1).replace('.',','):Math.round(v))+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)},delay)};
+S.querySelectorAll('.ac').forEach(c=>c.addEventListener('mouseenter',()=>{
+ const r=c.querySelector('.ph2 .r b');if(r)cnt(r,7.8,1,'',0);
+ c.querySelectorAll('.rank2 .num').forEach((b,i)=>{b._n=b._n||parseInt(b.textContent);cnt(b,b._n,0,'%',700+i*120)});
 }))})();
 </script>
 </body>
